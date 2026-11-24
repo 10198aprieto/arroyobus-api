@@ -27,12 +27,14 @@ import { Route as TadRouteImport } from './routes/tad'
 import { Route as VehiclesRouteImport } from './routes/vehicles'
 import { Route as ArrivalsStopIdRouteImport } from './routes/arrivals.$stopId'
 import { Route as StopsStopIdRouteImport } from './routes/stops.$stopId'
+import { Route as ApiPublicActioRouteImport } from './routes/api.public.actio'
 import { Route as ApiPublicAdsRouteImport } from './routes/api.public.ads'
 import { Route as ApiPublicAlertsRouteImport } from './routes/api.public.alerts'
 import { Route as ApiPublicHealthRouteImport } from './routes/api.public.health'
 import { Route as ApiPublicHealthCollectRouteImport } from './routes/api.public.health-collect'
 import { Route as ApiPublicHealthHistoryRouteImport } from './routes/api.public.health-history'
 import { Route as ApiPublicInitAdminRouteImport } from './routes/api.public.init-admin'
+import { Route as ApiPublicGtfsRtFeedRouteImport } from './routes/api.public.gtfs-rt.$feed'
 import { Route as ApiPublicGtfsStaticFileRouteImport } from './routes/api.public.gtfs-static.$file'
 import { Route as ApiPublicRiobusAlertsRouteImport } from './routes/api.public.riobus.alerts'
 import { Route as ApiPublicActiosaeGtfsFileRouteImport } from './routes/api.public.actiosae.gtfs.$file'
@@ -127,6 +129,11 @@ const StopsStopIdRoute = StopsStopIdRouteImport.update({
   path: '/$stopId',
   getParentRoute: () => StopsRoute,
 } as any)
+const ApiPublicActioRoute = ApiPublicActioRouteImport.update({
+  id: '/api/public/actio',
+  path: '/api/public/actio',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAdsRoute = ApiPublicAdsRouteImport.update({
   id: '/api/public/ads',
   path: '/api/public/ads',
@@ -155,6 +162,11 @@ const ApiPublicHealthHistoryRoute = ApiPublicHealthHistoryRouteImport.update({
 const ApiPublicInitAdminRoute = ApiPublicInitAdminRouteImport.update({
   id: '/api/public/init-admin',
   path: '/api/public/init-admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicGtfsRtFeedRoute = ApiPublicGtfsRtFeedRouteImport.update({
+  id: '/api/public/gtfs-rt/$feed',
+  path: '/api/public/gtfs-rt/$feed',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicGtfsStaticFileRoute = ApiPublicGtfsStaticFileRouteImport.update({
@@ -193,12 +205,14 @@ export interface FileRoutesByFullPath {
   '/vehicles': typeof VehiclesRoute
   '/arrivals/$stopId': typeof ArrivalsStopIdRoute
   '/stops/$stopId': typeof StopsStopIdRoute
+  '/api/public/actio': typeof ApiPublicActioRoute
   '/api/public/ads': typeof ApiPublicAdsRoute
   '/api/public/alerts': typeof ApiPublicAlertsRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/api/public/health-collect': typeof ApiPublicHealthCollectRoute
   '/api/public/health-history': typeof ApiPublicHealthHistoryRoute
   '/api/public/init-admin': typeof ApiPublicInitAdminRoute
+  '/api/public/gtfs-rt/$feed': typeof ApiPublicGtfsRtFeedRoute
   '/api/public/gtfs-static/$file': typeof ApiPublicGtfsStaticFileRoute
   '/api/public/riobus/alerts': typeof ApiPublicRiobusAlertsRoute
   '/api/public/actiosae/gtfs/$file': typeof ApiPublicActiosaeGtfsFileRoute
@@ -222,12 +236,14 @@ export interface FileRoutesByTo {
   '/vehicles': typeof VehiclesRoute
   '/arrivals/$stopId': typeof ArrivalsStopIdRoute
   '/stops/$stopId': typeof StopsStopIdRoute
+  '/api/public/actio': typeof ApiPublicActioRoute
   '/api/public/ads': typeof ApiPublicAdsRoute
   '/api/public/alerts': typeof ApiPublicAlertsRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/api/public/health-collect': typeof ApiPublicHealthCollectRoute
   '/api/public/health-history': typeof ApiPublicHealthHistoryRoute
   '/api/public/init-admin': typeof ApiPublicInitAdminRoute
+  '/api/public/gtfs-rt/$feed': typeof ApiPublicGtfsRtFeedRoute
   '/api/public/gtfs-static/$file': typeof ApiPublicGtfsStaticFileRoute
   '/api/public/riobus/alerts': typeof ApiPublicRiobusAlertsRoute
   '/api/public/actiosae/gtfs/$file': typeof ApiPublicActiosaeGtfsFileRoute
@@ -252,12 +268,14 @@ export interface FileRoutesById {
   '/vehicles': typeof VehiclesRoute
   '/arrivals/$stopId': typeof ArrivalsStopIdRoute
   '/stops/$stopId': typeof StopsStopIdRoute
+  '/api/public/actio': typeof ApiPublicActioRoute
   '/api/public/ads': typeof ApiPublicAdsRoute
   '/api/public/alerts': typeof ApiPublicAlertsRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/api/public/health-collect': typeof ApiPublicHealthCollectRoute
   '/api/public/health-history': typeof ApiPublicHealthHistoryRoute
   '/api/public/init-admin': typeof ApiPublicInitAdminRoute
+  '/api/public/gtfs-rt/$feed': typeof ApiPublicGtfsRtFeedRoute
   '/api/public/gtfs-static/$file': typeof ApiPublicGtfsStaticFileRoute
   '/api/public/riobus/alerts': typeof ApiPublicRiobusAlertsRoute
   '/api/public/actiosae/gtfs/$file': typeof ApiPublicActiosaeGtfsFileRoute
@@ -283,12 +301,14 @@ export interface FileRouteTypes {
     | '/vehicles'
     | '/arrivals/$stopId'
     | '/stops/$stopId'
+    | '/api/public/actio'
     | '/api/public/ads'
     | '/api/public/alerts'
     | '/api/public/health'
     | '/api/public/health-collect'
     | '/api/public/health-history'
     | '/api/public/init-admin'
+    | '/api/public/gtfs-rt/$feed'
     | '/api/public/gtfs-static/$file'
     | '/api/public/riobus/alerts'
     | '/api/public/actiosae/gtfs/$file'
@@ -312,12 +332,14 @@ export interface FileRouteTypes {
     | '/vehicles'
     | '/arrivals/$stopId'
     | '/stops/$stopId'
+    | '/api/public/actio'
     | '/api/public/ads'
     | '/api/public/alerts'
     | '/api/public/health'
     | '/api/public/health-collect'
     | '/api/public/health-history'
     | '/api/public/init-admin'
+    | '/api/public/gtfs-rt/$feed'
     | '/api/public/gtfs-static/$file'
     | '/api/public/riobus/alerts'
     | '/api/public/actiosae/gtfs/$file'
@@ -341,12 +363,14 @@ export interface FileRouteTypes {
     | '/vehicles'
     | '/arrivals/$stopId'
     | '/stops/$stopId'
+    | '/api/public/actio'
     | '/api/public/ads'
     | '/api/public/alerts'
     | '/api/public/health'
     | '/api/public/health-collect'
     | '/api/public/health-history'
     | '/api/public/init-admin'
+    | '/api/public/gtfs-rt/$feed'
     | '/api/public/gtfs-static/$file'
     | '/api/public/riobus/alerts'
     | '/api/public/actiosae/gtfs/$file'
@@ -370,12 +394,14 @@ export interface RootRouteChildren {
   TadRoute: typeof TadRoute
   VehiclesRoute: typeof VehiclesRoute
   ArrivalsStopIdRoute: typeof ArrivalsStopIdRoute
+  ApiPublicActioRoute: typeof ApiPublicActioRoute
   ApiPublicAdsRoute: typeof ApiPublicAdsRoute
   ApiPublicAlertsRoute: typeof ApiPublicAlertsRoute
   ApiPublicHealthRoute: typeof ApiPublicHealthRoute
   ApiPublicHealthCollectRoute: typeof ApiPublicHealthCollectRoute
   ApiPublicHealthHistoryRoute: typeof ApiPublicHealthHistoryRoute
   ApiPublicInitAdminRoute: typeof ApiPublicInitAdminRoute
+  ApiPublicGtfsRtFeedRoute: typeof ApiPublicGtfsRtFeedRoute
   ApiPublicGtfsStaticFileRoute: typeof ApiPublicGtfsStaticFileRoute
   ApiPublicRiobusAlertsRoute: typeof ApiPublicRiobusAlertsRoute
   ApiPublicActiosaeGtfsFileRoute: typeof ApiPublicActiosaeGtfsFileRoute
@@ -509,6 +535,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StopsStopIdRouteImport
       parentRoute: typeof StopsRoute
     }
+    '/api/public/actio': {
+      id: '/api/public/actio'
+      path: '/api/public/actio'
+      fullPath: '/api/public/actio'
+      preLoaderRoute: typeof ApiPublicActioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/ads': {
       id: '/api/public/ads'
       path: '/api/public/ads'
@@ -549,6 +582,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/init-admin'
       fullPath: '/api/public/init-admin'
       preLoaderRoute: typeof ApiPublicInitAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/gtfs-rt/$feed': {
+      id: '/api/public/gtfs-rt/$feed'
+      path: '/api/public/gtfs-rt/$feed'
+      fullPath: '/api/public/gtfs-rt/$feed'
+      preLoaderRoute: typeof ApiPublicGtfsRtFeedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/gtfs-static/$file': {
@@ -603,12 +643,14 @@ const rootRouteChildren: RootRouteChildren = {
   TadRoute: TadRoute,
   VehiclesRoute: VehiclesRoute,
   ArrivalsStopIdRoute: ArrivalsStopIdRoute,
+  ApiPublicActioRoute: ApiPublicActioRoute,
   ApiPublicAdsRoute: ApiPublicAdsRoute,
   ApiPublicAlertsRoute: ApiPublicAlertsRoute,
   ApiPublicHealthRoute: ApiPublicHealthRoute,
   ApiPublicHealthCollectRoute: ApiPublicHealthCollectRoute,
   ApiPublicHealthHistoryRoute: ApiPublicHealthHistoryRoute,
   ApiPublicInitAdminRoute: ApiPublicInitAdminRoute,
+  ApiPublicGtfsRtFeedRoute: ApiPublicGtfsRtFeedRoute,
   ApiPublicGtfsStaticFileRoute: ApiPublicGtfsStaticFileRoute,
   ApiPublicRiobusAlertsRoute: ApiPublicRiobusAlertsRoute,
   ApiPublicActiosaeGtfsFileRoute: ApiPublicActiosaeGtfsFileRoute,
