@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
 import { encodeAlertsFeed, type AlertRow } from "@/lib/gtfs-pb";
+import { BACKUP_FUNCTIONS_ORIGIN, fetchFunctionWithFallback } from "@/lib/functions-fallback";
 
 const FEED = "riobus";
 
@@ -16,33 +17,62 @@ export const Route = createFileRoute("/api/public/riobus/alerts")({
       OPTIONS: async () => new Response(null, { status: 204, headers: CORS }),
       GET: async ({ request }) => {
         const format = new URL(request.url).searchParams.get("format");
-        const url = process.env.SUPABASE_URL!;
-        const key = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY!;
-        const sb = createClient(url, key, {
-          auth: { persistSession: false, autoRefreshToken: false },
-          global: {
-            fetch: (input, init) => {
-              const h = new Headers(init?.headers);
-              if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization");
-              h.set("apikey", key);
-              return fetch(input, { ...init, headers: h });
+        const url = process.env["SUPABASE_URL"];
+        const key = process.env["SUPABASE_PUBLISHABLE_KEY"] || process.env["SUPABASE_ANON_KEY"];
+        const fallbackToBackup = async (errMsg: string) => {
+          const fnPath = format === "json" ? "gtfs-rt-alerts?feed=riobus&format=json" : "gtfs-rt-alerts?feed=riobus";
+          const backup = await fetchFunctionWithFallback(fnPath, {
+            primaryOrigin: BACKUP_FUNCTIONS_ORIGIN,
+            backupOrigin: BACKUP_FUNCTIONS_ORIGIN,
+            timeoutMs: 8_000,
+          });
+          if (!backup.res || !backup.res.ok) {
+            return new Response(JSON.stringify({ error: errMsg }), {
+              status: 500,
+              headers: { "Content-Type": "application/json", "X-Robots-Tag": "noindex", ...CORS },
+            });
+          }
+          const body = await backup.res.arrayBuffer();
+          return new Response(body, {
+            status: backup.res.status,
+            headers: {
+              "Content-Type":
+                backup.res.headers.get("Content-Type") ??
+                (format === "json" ? "application/json; charset=utf-8" : "application/x-protobuf"),
+              "Cache-Control": "public, max-age=2",
+              "X-Robots-Tag": "noindex",
+              "X-Feed-Origin": "backup",
+              ...CORS,
             },
-          },
-        });
+          });
+        };
+
+        if (!url || !key) return fallbackToBackup("Configuración primaria no disponible");
 
         const nowIso = new Date().toISOString();
-        const { data, error } = await sb
-          .from("alerts")
-          .select("id, header, description, cause, effect, route_ids, stop_ids, url, start_at, end_at")
-          .eq("activo", true)
-          .eq("feed", FEED)
-          .order("start_at", { ascending: false });
-
-        if (error) {
-          return new Response(JSON.stringify({ error: error.message }), {
-            status: 500,
-            headers: { "Content-Type": "application/json", ...CORS },
+        let data: unknown = null;
+        try {
+          const sb = createClient(url, key, {
+            auth: { persistSession: false, autoRefreshToken: false },
+            global: {
+              fetch: (input, init) => {
+                const h = new Headers(init?.headers);
+                if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization");
+                h.set("apikey", key);
+                return fetch(input, { ...init, headers: h });
+              },
+            },
           });
+          const res = await sb
+            .from("alerts")
+            .select("id, header, description, cause, effect, route_ids, stop_ids, url, start_at, end_at")
+            .eq("activo", true)
+            .eq("feed", FEED)
+            .order("start_at", { ascending: false });
+          if (res.error) return fallbackToBackup(res.error.message);
+          data = res.data;
+        } catch (err) {
+          return fallbackToBackup(err instanceof Error ? err.message : "Error de conexión");
         }
 
         const alerts = ((data ?? []) as AlertRow[]).filter(

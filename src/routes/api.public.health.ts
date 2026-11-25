@@ -1,4 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import {
+  BACKUP_PROJECT_REF,
+  fetchFunctionWithFallback,
+} from "@/lib/functions-fallback";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -23,7 +27,10 @@ interface Check {
 }
 
 function backendConfig() {
-  return { url: process.env.SUPABASE_URL ?? "https://enzeyiwpoomhlxmcjivn.supabase.co", key: process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.SUPABASE_ANON_KEY ?? "" };
+  return {
+    url: process.env["SUPABASE_URL"] ?? "https://enzeyiwpoomhlxmcjivn.supabase.co",
+    key: process.env["SUPABASE_PUBLISHABLE_KEY"] ?? process.env["SUPABASE_ANON_KEY"] ?? "",
+  };
 }
 
 const TIMEOUT_MS = 8000;
@@ -62,22 +69,24 @@ async function checkRealtime(
   fn: string,
 ): Promise<Check> {
   const { url: SUPABASE_URL, key: SUPABASE_KEY } = backendConfig();
-  const url = `${SUPABASE_URL}/functions/v1/${fn}?format=json`;
-  const { res, latency, error } = await timedFetch(url, {
-    headers: SUPABASE_KEY
-      ? { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
-      : {},
-  });
+  const { res, latencyMs: latency, error, originUrl, usedFallback } = await fetchFunctionWithFallback(
+    `${fn}?format=json`,
+    {
+      primaryOrigin: SUPABASE_URL,
+      primaryKey: SUPABASE_KEY || undefined,
+      timeoutMs: TIMEOUT_MS,
+    },
+  );
 
   const base: Check = {
     id,
     group: "gtfs-rt",
     name,
-    url: `${SUPABASE_URL}/functions/v1/${fn}`,
+    url: `${originUrl}/functions/v1/${fn}`,
     status: "down",
     http_status: res?.status ?? null,
     latency_ms: latency,
-  };
+  });
 
   if (!res) return { ...base, note: error ?? "sin respuesta" };
   if (!res.ok) return { ...base, note: `HTTP ${res.status}` };
@@ -93,6 +102,7 @@ async function checkRealtime(
   const entities = Array.isArray(body?.entity) ? body.entity.length : 0;
   const ts = Number(body?.header?.timestamp ?? 0);
   const age = ts > 0 ? Math.max(0, Math.floor(Date.now() / 1000) - ts) : null;
+  const backupPrefix = usedFallback ? `usando respaldo (${BACKUP_PROJECT_REF}); ` : "";
 
   return {
     ...base,
@@ -101,8 +111,8 @@ async function checkRealtime(
     age_seconds: age,
     note:
       entities > 0
-        ? undefined
-        : "feed activo pero sin entidades (los vehículos no reportan GPS ahora mismo)",
+        ? (usedFallback ? `Respaldo activo (${BACKUP_PROJECT_REF})` : undefined)
+        : `${backupPrefix}feed activo pero sin entidades (los vehículos no reportan GPS ahora mismo)`,
   };
 }
 
@@ -145,12 +155,14 @@ async function checkActio(
   expectKey: string,
 ): Promise<Check> {
   const { url: SUPABASE_URL, key: SUPABASE_KEY } = backendConfig();
-  const url = `${SUPABASE_URL}/functions/v1/actio?path=${encodeURIComponent(path)}`;
-  const { res, latency, error } = await timedFetch(url, {
-    headers: SUPABASE_KEY
-      ? { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
-      : {},
-  });
+  const { res, latencyMs: latency, error, url, usedFallback } = await fetchFunctionWithFallback(
+    `actio?path=${encodeURIComponent(path)}`,
+    {
+      primaryOrigin: SUPABASE_URL,
+      primaryKey: SUPABASE_KEY || undefined,
+      timeoutMs: TIMEOUT_MS,
+    },
+  );
 
   const base: Check = {
     id,
@@ -160,7 +172,7 @@ async function checkActio(
     status: "down",
     http_status: res?.status ?? null,
     latency_ms: latency,
-  };
+  });
   if (!res) return { ...base, note: error ?? "sin respuesta" };
   if (!res.ok) return { ...base, note: `HTTP ${res.status}` };
 
@@ -173,11 +185,15 @@ async function checkActio(
 
   const value = payload?.[expectKey];
   const count = Array.isArray(value) ? value.length : 0;
+  const backupPrefix = usedFallback ? `usando respaldo (${BACKUP_PROJECT_REF}); ` : "";
   return {
     ...base,
     status: count > 0 ? "ok" : "degraded",
     entities: count,
-    note: count > 0 ? undefined : `upstream sin datos en "${expectKey}"`,
+    note:
+      count > 0
+        ? (usedFallback ? `Respaldo activo (${BACKUP_PROJECT_REF})` : undefined)
+        : `${backupPrefix}upstream sin datos en "${expectKey}"`,
   };
 }
 

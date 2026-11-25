@@ -1,11 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { zipSync, strToU8 } from "fflate";
-
-const ACTIO_BASE =
-  process.env.ACTIOSAE_PROXY_URL ??
-  `${process.env.SUPABASE_URL ?? "https://enzeyiwpoomhlxmcjivn.supabase.co"}/functions/v1/actio`;
-const SUPABASE_KEY =
-  process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.SUPABASE_ANON_KEY ?? "";
+import { fetchFunctionWithFallback } from "@/lib/functions-fallback";
 
 interface ActioRoute {
   routeId: string;
@@ -23,15 +18,28 @@ interface ActioStop {
 }
 
 async function actio<T>(path: string): Promise<T> {
-  const url = new URL(ACTIO_BASE);
-  url.searchParams.set("path", path);
-  const r = await fetch(url.toString(), {
-    headers: SUPABASE_KEY
-      ? { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
-      : {},
+  const customBase = process.env["ACTIOSAE_PROXY_URL"];
+  const key = process.env["SUPABASE_PUBLISHABLE_KEY"] ?? process.env["SUPABASE_ANON_KEY"] ?? "";
+  if (customBase) {
+    const url = new URL(customBase);
+    url.searchParams.set("path", path);
+    try {
+      const r = await fetch(url.toString(), {
+        headers: key ? { apikey: key, Authorization: `Bearer ${key}` } : {},
+      });
+      if (r.ok) return (await r.json()) as T;
+    } catch {
+      // Fall through to primary/backup fallback
+    }
+  }
+  const { res, error } = await fetchFunctionWithFallback(`actio?path=${encodeURIComponent(path)}`, {
+    primaryOrigin: process.env["SUPABASE_URL"],
+    primaryKey: key || undefined,
+    timeoutMs: 8_000,
   });
-  if (!r.ok) throw new Error(`${path} -> ${r.status}`);
-  return (await r.json()) as T;
+  if (!res) throw new Error(error ?? `${path} -> sin respuesta`);
+  if (!res.ok) throw new Error(`${path} -> ${res.status}`);
+  return (await res.json()) as T;
 }
 
 const csvEscape = (v: unknown): string => {
