@@ -22,6 +22,7 @@ export type Database = {
           orden: number
           url: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           created_at?: string
@@ -54,6 +55,7 @@ export type Database = {
           stop_ids: string[]
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           cause?: number
@@ -88,7 +90,7 @@ export type Database = {
       }
       health_observations: {
         Row: {
-          checks: Json
+          checks: NonNullable<Json>
           id: string
           observed_at: string
           source: string
@@ -98,8 +100,9 @@ export type Database = {
           vehicle_state: string
           vehicles: number | null
         }
+        ComputedFields: never
         Insert: {
-          checks?: Json
+          checks?: NonNullable<Json>
           id?: string
           observed_at?: string
           source?: string
@@ -110,7 +113,7 @@ export type Database = {
           vehicles?: number | null
         }
         Update: {
-          checks?: Json
+          checks?: NonNullable<Json>
           id?: string
           observed_at?: string
           source?: string
@@ -128,6 +131,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
