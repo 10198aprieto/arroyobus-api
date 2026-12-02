@@ -1,3 +1,6 @@
+# Backup functions failover
+- [x] Route GTFS-RT (`gtfs-rt`, `gtfs-rt-trip-updates`, `gtfs-rt-alerts`) and `actio` through automatic failover from `enzeyiwpoomhlxmcjivn` to `wcmbvrqcnkplsodqybba` across app APIs, health checks, alert routes, and public failover endpoints.
+
 # GTFS update
 - [x] Replace Arroyo static ZIP with supplied GTFS_Static.zip (22.2.1) and synchronize all nine TXT/JSON mirrors; exact ZIP, TXT, JSON and API downloads verified, ten static/realtime tests pass. Publish to update production feeds.
 

@@ -86,7 +86,7 @@ async function checkRealtime(
     status: "down",
     http_status: res?.status ?? null,
     latency_ms: latency,
-  });
+  };
 
   if (!res) return { ...base, note: error ?? "sin respuesta" };
   if (!res.ok) return { ...base, note: `HTTP ${res.status}` };
@@ -172,7 +172,7 @@ async function checkActio(
     status: "down",
     http_status: res?.status ?? null,
     latency_ms: latency,
-  });
+  };
   if (!res) return { ...base, note: error ?? "sin respuesta" };
   if (!res.ok) return { ...base, note: `HTTP ${res.status}` };
 

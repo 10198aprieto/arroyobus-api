@@ -1,6 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useHydrated } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
+import { useQuery } from "@tanstack/react-query";
+import { probeActiveFunctionsOrigin } from "@/lib/api";
+import { BACKUP_PROJECT_REF } from "@/lib/functions-fallback";
 import {
   getActiosaeGateStatus,
   lockActiosae,
@@ -30,6 +33,7 @@ function ActioSaePage() {
   const checkGate = useServerFn(getActiosaeGateStatus);
   const unlock = useServerFn(unlockActiosae);
   const lock = useServerFn(lockActiosae);
+  const hydrated = useHydrated();
 
   useEffect(() => {
     void checkGate()
@@ -37,8 +41,14 @@ function ActioSaePage() {
       .catch(() => setUnlocked(false));
   }, [checkGate]);
 
-  const origin = typeof window !== "undefined" ? window.location.origin : "";
-  const rtBase = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1`;
+  const origin = hydrated ? window.location.origin : "";
+  const { data: originInfo } = useQuery({
+    queryKey: ["functions-origin"],
+    queryFn: probeActiveFunctionsOrigin,
+    staleTime: 60_000,
+    enabled: unlocked === true,
+  });
+  const rtBase = `${originInfo?.origin ?? import.meta.env.VITE_SUPABASE_URL}/functions/v1`;
 
   const staticFiles = [
     { label: "gtfs.zip (bundle completo)", file: "gtfs.zip" },
@@ -207,6 +217,11 @@ function ActioSaePage() {
       </div>
 
       <h2 className="mt-8 text-xl font-bold">GTFS-Realtime</h2>
+      {originInfo?.kind === "backup" && (
+        <div className="mt-3 rounded-lg border border-border bg-muted p-3 text-sm">
+          Respaldo automático activo (<code>{BACKUP_PROJECT_REF}</code>): el origen principal no responde.
+        </div>
+      )}
       <div className="mt-3 grid gap-4">
         {realtime.map((f) => (
           <div key={f.title} className="rounded-lg border border-border bg-card p-4">
@@ -238,6 +253,7 @@ function ActioSaePage() {
           <li>{rtBase}/actio?path=arrivals/{`{stopId}`}</li>
           <li>{rtBase}/actio?path=vehiclePosition</li>
           <li>{rtBase}/actio?path=alert/list</li>
+          <li>{origin}/api/public/actio?path=route/list</li>
         </ul>
       </div>
     </div>

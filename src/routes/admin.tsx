@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { CAUSES, EFFECTS } from "@/lib/gtfs-pb";
 import lagunaGtfs from "@/lib/laguna-gtfs.json";
+import { probeActiveFunctionsOrigin } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/admin")({
@@ -305,8 +306,9 @@ const RIOBUS_GTFS = "/riobus-4d55e050cef1";
 
 function AlertsPanel({ feed }: { feed: "arroyo" | "riobus" | "laguna" }) {
   const gtfsBase = feed === "riobus" ? RIOBUS_GTFS : "/gtfs";
+  const [functionsOrigin, setFunctionsOrigin] = useState<string>(import.meta.env.VITE_SUPABASE_URL);
   const feedPath = feed === "laguna"
-    ? `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/gtfs-rt-alerts?feed=laguna`
+    ? `${functionsOrigin}/functions/v1/gtfs-rt-alerts?feed=laguna`
     : feed === "riobus" ? "/api/public/riobus/alerts" : "/api/public/alerts";
   const jsonFeedPath = `${feedPath}${feed === "laguna" ? "&" : "?"}format=json`;
   const [alerts, setAlerts] = useState<AlertRow[]>([]);
@@ -342,6 +344,7 @@ function AlertsPanel({ feed }: { feed: "arroyo" | "riobus" | "laguna" }) {
     if (feed === "laguna") {
       setRoutes(lagunaGtfs.routes);
       setStops(lagunaGtfs.stops);
+      void probeActiveFunctionsOrigin().then((r) => setFunctionsOrigin(r.origin));
       return;
     }
     fetch(`${gtfsBase}/routes.json`)

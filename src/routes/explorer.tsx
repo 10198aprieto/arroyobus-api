@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
-import { actioGet } from "@/lib/api";
+import { actioGet, getActiveActioBase } from "@/lib/api";
 
 const MapView = lazy(() => import("@/components/explorer-map"));
 
@@ -70,6 +70,7 @@ function ExplorerPage() {
   const [loading, setLoading] = useState(false);
   const [autoRefresh, setAutoRefresh] = useState(true);
   const [tick, setTick] = useState(0);
+  const [activeBase, setActiveBase] = useState(() => getActiveActioBase());
 
   async function run() {
     setLoading(true);
@@ -83,6 +84,7 @@ function ExplorerPage() {
       setErr((e as Error).message);
       setData(null);
     } finally {
+      setActiveBase(getActiveActioBase());
       setLoading(false);
     }
   }
@@ -177,7 +179,7 @@ function ExplorerPage() {
           )}
 
           <div className="mt-3 break-all font-mono text-[10px] text-muted-foreground">
-            {`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/actio?path=${ep.path(params)}`}
+            {`${activeBase}?path=${ep.path(params)}`}
           </div>
         </aside>
 

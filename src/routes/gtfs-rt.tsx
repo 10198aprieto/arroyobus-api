@@ -1,4 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useHydrated } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { probeActiveFunctionsOrigin } from "@/lib/api";
+import { BACKUP_PROJECT_REF } from "@/lib/functions-fallback";
 
 export const Route = createFileRoute("/gtfs-rt")({
   component: GtfsRtPage,
@@ -15,29 +18,41 @@ export const Route = createFileRoute("/gtfs-rt")({
 });
 
 function GtfsRtPage() {
-  const base = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1`;
+  const hydrated = useHydrated();
+  const { data: originInfo } = useQuery({
+    queryKey: ["functions-origin"],
+    queryFn: probeActiveFunctionsOrigin,
+    staleTime: 60_000,
+  });
+  const base = `${originInfo?.origin ?? import.meta.env.VITE_SUPABASE_URL}/functions/v1`;
+  const staticBase = hydrated ? window.location.origin : "";
   const feeds = [
     {
       title: "VehiclePositions",
       desc: "Posiciones GPS de los autobuses, reconstruidas desde las llegadas.",
       pb: `${base}/gtfs-rt`,
       json: `${base}/gtfs-rt?format=json`,
+      autoPb: `${staticBase}/api/public/gtfs-rt/gtfs-rt`,
+      autoJson: `${staticBase}/api/public/gtfs-rt/gtfs-rt?format=json`,
     },
     {
       title: "TripUpdates",
       desc: "Tiempos de llegada/salida estimados por viaje.",
       pb: `${base}/gtfs-rt-trip-updates`,
       json: `${base}/gtfs-rt-trip-updates?format=json`,
+      autoPb: `${staticBase}/api/public/gtfs-rt/gtfs-rt-trip-updates`,
+      autoJson: `${staticBase}/api/public/gtfs-rt/gtfs-rt-trip-updates?format=json`,
     },
     {
       title: "ServiceAlerts",
       desc: "Alertas de servicio (incidencias, obras, eventos).",
       pb: `${base}/gtfs-rt-alerts`,
       json: `${base}/gtfs-rt-alerts?format=json`,
+      autoPb: `${staticBase}/api/public/gtfs-rt/gtfs-rt-alerts`,
+      autoJson: `${staticBase}/api/public/gtfs-rt/gtfs-rt-alerts?format=json`,
     },
   ];
 
-  const staticBase = typeof window !== "undefined" ? window.location.origin : "";
   const staticFeeds = [
     { label: "GTFS estático (zip)", url: `${staticBase}/gtfs-static.zip` },
     { label: "routes.txt", url: `${staticBase}/gtfs/routes.txt` },
@@ -75,6 +90,11 @@ function GtfsRtPage() {
         Endpoints públicos en formato GTFS-RT (protobuf) compatibles con cualquier
         consumidor estándar (OBA, OpenTripPlanner, etc.).
       </p>
+      {originInfo?.kind === "backup" && (
+        <div className="mt-4 rounded-lg border border-border bg-muted p-3 text-sm">
+          Respaldo automático activo (<code>{BACKUP_PROJECT_REF}</code>): el origen principal no responde en este momento.
+        </div>
+      )}
       <div className="mt-6 grid gap-4">
         {feeds.map((f) => (
           <div key={f.title} className="rounded-lg border border-border bg-card p-4">
@@ -88,6 +108,14 @@ function GtfsRtPage() {
               <div>
                 <span className="text-muted-foreground">JSON debug: </span>
                 <a className="font-mono text-primary hover:underline" href={f.json}>{f.json}</a>
+              </div>
+              <div>
+                <span className="text-muted-foreground">Con respaldo automático (Protobuf): </span>
+                <a className="font-mono text-primary hover:underline" href={f.autoPb}>{f.autoPb}</a>
+              </div>
+              <div>
+                <span className="text-muted-foreground">Con respaldo automático (JSON): </span>
+                <a className="font-mono text-primary hover:underline" href={f.autoJson}>{f.autoJson}</a>
               </div>
             </div>
           </div>

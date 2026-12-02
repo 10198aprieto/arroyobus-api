@@ -5,3 +5,4 @@
 - Existing realtime functions keep pure schedule resolvers inline for independent deployment; regression tests exercise both copies against the published static dataset conventions.
 - Operator-specific private alert management reuses the admin AlertsPanel and `alerts.feed`; public delivery extends the existing alerts function with isolated caches and operator-specific static selectors.
 - Health observations are append-only public operational data written only by authenticated managed callbacks; exports derive daily summaries and incidents from real samples and never infer continuity across monitoring gaps.
+- Route all GTFS-RT and ActioSAE function calls through `src/lib/functions-fallback.ts` so primary-to-backup failover is uniform and primary auth headers are never forwarded to the backup project.
