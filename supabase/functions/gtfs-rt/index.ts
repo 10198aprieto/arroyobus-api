@@ -23,7 +23,7 @@ const FANOUT_CONCURRENCY = 3;
 const VEHICLE_SAMPLE_STOP_IDS = ["1", "12", "22", "43", "60", "10", "20", "29", "50", "33"];
 
 // ---------- static GTFS reference ----------
-const STATIC_BASE = "https://arroyobus-api.lovable.app/gtfs";
+const STATIC_BASE = Deno.env?.get("STATIC_BASE") || "https://arroyobus-api.lovable.app/gtfs";
 const STATIC_TTL_MS = 5 * 60_000;
 
 interface StaticStopTime { stopId: string; sequence: number; arrival: number; departure: number; }
@@ -47,7 +47,7 @@ interface StaticGtfs {
 
 let staticCache: { at: number; data: StaticGtfs } | null = null;
 async function fetchStaticJson(file: string): Promise<Record<string, string>[]> {
-  const r = await fetch(`${STATIC_BASE}/${file}.json`, { headers: { Accept: "application/json" } });
+  const r = await fetch(`${STATIC_BASE}/${file}.json`, { headers: { Accept: "application/json" }, cache: "no-store" });
   if (!r.ok) throw new Error(`static ${file} ${r.status}`);
   const j = await r.json();
   return Array.isArray(j) ? j as Record<string, string>[] : [];

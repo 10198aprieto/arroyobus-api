@@ -16,8 +16,8 @@ const AGENCY_ID = "laregional";
 const FEED_TTL_MS = 60_000;
 
 // ---------- static GTFS reference ----------
-const STATIC_BASE = "https://arroyobus-api.lovable.app/gtfs";
-const STATIC_TTL_MS = 60 * 60_000;
+const STATIC_BASE = Deno.env?.get("STATIC_BASE") || "https://arroyobus-api.lovable.app/gtfs";
+const STATIC_TTL_MS = 5 * 60_000;
 
 interface StaticGtfs { routeIds: Set<string>; stopIds: Set<string>; agencyId?: string; }
 const LAGUNA_GTFS: StaticGtfs = {
@@ -28,7 +28,7 @@ const LAGUNA_GTFS: StaticGtfs = {
 let staticCache: { at: number; data: StaticGtfs } | null = null;
 
 async function fetchStaticJson(file: string): Promise<Record<string, string>[]> {
-  const r = await fetch(`${STATIC_BASE}/${file}.json`, { headers: { Accept: "application/json" } });
+  const r = await fetch(`${STATIC_BASE}/${file}.json`, { headers: { Accept: "application/json" }, cache: "no-store" });
   if (!r.ok) throw new Error(`static ${file} ${r.status}`);
   const j = await r.json();
   return Array.isArray(j) ? j as Record<string, string>[] : [];
@@ -37,11 +37,13 @@ async function fetchStaticJson(file: string): Promise<Record<string, string>[]> 
 async function getStaticGtfs(): Promise<StaticGtfs | null> {
   if (staticCache && Date.now() - staticCache.at < STATIC_TTL_MS) return staticCache.data;
   try {
-    const [routes, stops] = await Promise.all([
+    const [agency, routes, stops] = await Promise.all([
+      fetchStaticJson("agency").catch(() => []),
       fetchStaticJson("routes"),
       fetchStaticJson("stops"),
     ]);
     const data: StaticGtfs = {
+      agencyId: agency[0]?.["agency_id"] || AGENCY_ID,
       routeIds: new Set(routes.map((r) => r["route_id"]).filter(Boolean)),
       stopIds: new Set(stops.map((s) => s["stop_id"]).filter(Boolean)),
     };

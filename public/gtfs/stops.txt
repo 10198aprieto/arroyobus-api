@@ -6,7 +6,7 @@
 5,Calle Federación de Fútbol,Arroyo de la Encomienda,41.621508177532114,-4.774297162996492,,
 6,Avenida de Colón 175 frente pistas polideportivas,Arroyo de la Encomienda,41.61887970605665,-4.775392756507474,,
 7,Avenida de Colón 132,Arroyo de la Encomienda,41.6171415750995,-4.779371732810723,,
-8,Avenida de Colón frente Multiusos de la Vega,Arroyo de la Encomienda,41.6126279999999,-4.783056,,
+8,Avenida de Colón 89 junto Guardia Civil,Arroyo de la Encomienda,41.6126279999999,-4.783056,,
 9,Paseo de Juan Carlos I,Arroyo de la Encomienda,41.613303098481516,-4.785080535458864,,
 10,Avenida de José Luís Lasa 27,Arroyo de la Encomienda,41.61160728667115,-4.789513931916598,,
 11,Avenida de José Luis Lasa junto Glorieta de la Flecha,Arroyo de la Encomienda,41.6111638064782,-4.79186348266942,,
