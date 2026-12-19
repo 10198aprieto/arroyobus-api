@@ -315,6 +315,7 @@ const LICENSE_PLATES: Record<string, string> = {
   "6352": "2304MHS",
   "6318": "8612JZX",
   "6341": "2384LFB",
+  "6317": "8590JZX",
 };
 
 // "6386 · 0475NPG" — used wherever the JSON feed shows a vehicle id.
