@@ -8,7 +8,7 @@
     "friday": "1",
     "saturday": "0",
     "sunday": "0",
-    "start_date": "20261202",
+    "start_date": "20261228",
     "end_date": "20271231"
   },
   {
@@ -20,7 +20,7 @@
     "friday": "0",
     "saturday": "1",
     "sunday": "0",
-    "start_date": "20261202",
+    "start_date": "20261228",
     "end_date": "20271231"
   },
   {
@@ -32,7 +32,7 @@
     "friday": "0",
     "saturday": "0",
     "sunday": "1",
-    "start_date": "20261202",
+    "start_date": "20261228",
     "end_date": "20271231"
   }
 ]

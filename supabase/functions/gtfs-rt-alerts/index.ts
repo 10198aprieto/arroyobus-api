@@ -19,7 +19,29 @@ const FEED_TTL_MS = 60_000;
 const STATIC_BASE = Deno.env?.get("STATIC_BASE") || "https://arroyobus-api.lovable.app/gtfs";
 const STATIC_TTL_MS = 5 * 60_000;
 
-interface StaticGtfs { routeIds: Set<string>; stopIds: Set<string>; agencyId?: string; }
+// The Arroyo static GTFS gives every line its own stop_id for a shared physical
+// stop, while the operator API (and older alerts) use one id per physical stop.
+// Operator stop id -> static stop_ids, so an alert reaches every line at the stop.
+const OPERATOR_STOPS: Record<string, string> = {
+  "1":"A1 B2 R1", "2":"A2 B3 R2", "3":"A3 B4 R3", "4":"A4 VV5", "5":"A5", "6":"A6", "7":"A7", "8":"A8",
+  "9":"A9", "10":"A10", "11":"A11", "12":"A12 B29 R28 VI6 VV11", "13":"A13", "14":"A14", "15":"A15",
+  "16":"A16", "17":"A17", "18":"A18 B23 R22", "19":"A19", "20":"A20", "21":"A21", "22":"A22",
+  "23":"A23 B16 R15", "24":"A24 B17 R16", "25":"A25 B18 R17", "26":"A26", "27":"A27", "28":"A28", "29":"A29",
+  "30":"A30", "31":"A31", "32":"A32", "33":"A33", "34":"A34", "35":"A35", "36":"A36", "37":"A37 B38 R37",
+  "38":"A38 B39 R38", "39":"A39 R39", "40":"B5 R4", "41":"B6 R5", "42":"B7 R6", "43":"B8 R7", "44":"B9 R8",
+  "45":"B10 R9 VI1 VV6", "46":"B11 R10", "47":"B12 R11", "48":"B13 R12 VI2 VV7", "49":"B14 R13",
+  "50":"B15 R14 VI3 VV8", "51":"B20 R19", "53":"B25 R24", "54":"B27 R26", "55":"B28 R27", "56":"B30 R29",
+  "57":"B31 R30", "58":"B32 R31 VI7 VV12", "59":"B33 R32", "60":"B34 R33 VI8 VV13", "61":"B35 R34 VI9 VV14",
+  "62":"B36 R35", "63":"B37 R36 VI10", "64":"B1", "65":"VI11 VV4", "66":"VI12 VV1", "67":"VI13 VV2",
+  "68":"B19 R18", "69":"B21 R20 VI4 VV9", "70":"B22 R21", "71":"B24 R23 VI5 VV10", "72":"B26 R25",
+  "74":"VI14 VV3",
+};
+const ARROYO_STOP_ALIASES = new Map<string, string[]>(
+  Object.entries(OPERATOR_STOPS).map(([operatorId, ids]) => [operatorId, ids.split(" ")] as [string, string[]]),
+);
+export function arroyoStopAliases(): Map<string, string[]> { return ARROYO_STOP_ALIASES; }
+
+interface StaticGtfs { routeIds: Set<string>; stopIds: Set<string>; agencyId?: string; stopAliases?: Map<string, string[]>; }
 const LAGUNA_GTFS: StaticGtfs = {
   agencyId: "ECSA",
   routeIds: new Set(["L01", "L01V", "L02", "L02V"]),
@@ -46,6 +68,7 @@ async function getStaticGtfs(): Promise<StaticGtfs | null> {
       agencyId: agency[0]?.["agency_id"] || AGENCY_ID,
       routeIds: new Set(routes.map((r) => r["route_id"]).filter(Boolean)),
       stopIds: new Set(stops.map((s) => s["stop_id"]).filter(Boolean)),
+      stopAliases: ARROYO_STOP_ALIASES,
     };
     staticCache = { at: Date.now(), data };
     return data;
@@ -173,7 +196,8 @@ function encEntitySelector(sel: { routeId?: string; stopId?: string }, agencyId 
 /** Route/stop ids that exist in the static GTFS; falls back to agency-wide. */
 export function selectorsFor(a: Alert, gtfs: StaticGtfs | null): Array<{ routeId?: string; stopId?: string }> {
   const routeIds = idsOf(a.routes, "routeId").filter((id) => !gtfs || gtfs.routeIds.has(id));
-  const stopIds = idsOf(a.stops, "stopId").filter((id) => !gtfs || gtfs.stopIds.has(id));
+  const stopIds = [...new Set(idsOf(a.stops, "stopId").flatMap((id) =>
+    !gtfs || gtfs.stopIds.has(id) ? [id] : (gtfs.stopAliases?.get(id) ?? []).filter((alias) => gtfs.stopIds.has(alias))))];
   const out = [
     ...routeIds.map((routeId) => ({ routeId })),
     ...stopIds.map((stopId) => ({ stopId })),

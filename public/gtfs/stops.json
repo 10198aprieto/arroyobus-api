@@ -1,6 +1,6 @@
 [
   {
-    "stop_id": "1",
+    "stop_id": "A1",
     "stop_name": "Estación de Autobuses de Valladolid",
     "stop_desc": "Valladolid",
     "stop_lat": "41.64194417330925",
@@ -9,7 +9,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "2",
+    "stop_id": "A2",
     "stop_name": "Paseo de Zorrilla 130 junto El Corte Inglés",
     "stop_desc": "Valladolid",
     "stop_lat": "41.6370338099999",
@@ -18,7 +18,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "3",
+    "stop_id": "A3",
     "stop_name": "Avenida de Medina del Campo esquina Centro de Salud",
     "stop_desc": "Valladolid",
     "stop_lat": "41.63366909011777",
@@ -27,7 +27,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "4",
+    "stop_id": "A4",
     "stop_name": "Avenida de Salamanca junto Cash IFA",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.623899416773",
@@ -36,7 +36,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "5",
+    "stop_id": "A5",
     "stop_name": "Calle Federación de Fútbol",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.621508177532114",
@@ -45,7 +45,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "6",
+    "stop_id": "A6",
     "stop_name": "Avenida de Colón 175 frente pistas polideportivas",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.61887970605665",
@@ -54,7 +54,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "7",
+    "stop_id": "A7",
     "stop_name": "Avenida de Colón 132",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.6171415750995",
@@ -63,7 +63,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "8",
+    "stop_id": "A8",
     "stop_name": "Avenida de Colón 89 junto Guardia Civil",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.6126279999999",
@@ -72,7 +72,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "9",
+    "stop_id": "A9",
     "stop_name": "Paseo de Juan Carlos I",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.613303098481516",
@@ -81,7 +81,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "10",
+    "stop_id": "A10",
     "stop_name": "Avenida de José Luís Lasa 27",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.61160728667115",
@@ -90,7 +90,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "11",
+    "stop_id": "A11",
     "stop_name": "Avenida de José Luis Lasa junto Glorieta de la Flecha",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.6111638064782",
@@ -99,7 +99,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "12",
+    "stop_id": "A12",
     "stop_name": "Calle Presentación junto La Vaca",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.61112763974851",
@@ -108,7 +108,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "13",
+    "stop_id": "A13",
     "stop_name": "Calle Ramón y Cajal frente edificio ADE",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.6146942",
@@ -117,7 +117,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "14",
+    "stop_id": "A14",
     "stop_name": "Calle Ramón y Cajal Rotonda Alboroque",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.6174116300152",
@@ -126,8 +126,8 @@
     "stop_url": ""
   },
   {
-    "stop_id": "15",
-    "stop_name": "Calle Juan de la Cierva",
+    "stop_id": "A15",
+    "stop_name": "Calle Juan de la Cierva junto Parque",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.61876176061448",
     "stop_lon": "-4.800278393224248",
@@ -135,7 +135,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "16",
+    "stop_id": "A16",
     "stop_name": "Calle Juan de la Cierva frente Campos de Rugby",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.6160882",
@@ -144,7 +144,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "17",
+    "stop_id": "A17",
     "stop_name": "Avenida de Valdezarce 1",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.6182190093",
@@ -153,7 +153,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "18",
+    "stop_id": "A18",
     "stop_name": "Calle Almazara 11",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.6195616",
@@ -162,7 +162,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "19",
+    "stop_id": "A19",
     "stop_name": "Camino Viejo frente Campo de Golf",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.6206782",
@@ -171,7 +171,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "20",
+    "stop_id": "A20",
     "stop_name": "Avenida Aguachales 15",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.6219933",
@@ -180,7 +180,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "21",
+    "stop_id": "A21",
     "stop_name": "Calle Arnaldo Vilanova junto Centro Deportivo",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.620315735967",
@@ -189,7 +189,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "22",
+    "stop_id": "A22",
     "stop_name": "Calle Arnaldo Vilanova frente CEIP Kantica",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.62179055961883",
@@ -198,7 +198,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "23",
+    "stop_id": "A23",
     "stop_name": "Calle Ramón y Cajal junto Rotonda de los Olivos",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.62266955552133",
@@ -207,7 +207,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "24",
+    "stop_id": "A24",
     "stop_name": "Centro Comercial Rio Shopping",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.63076537148553",
@@ -216,7 +216,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "25",
+    "stop_id": "A25",
     "stop_name": "Calle Ramón y Cajal frente Rotonda de los Olivos",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.6226107692105",
@@ -225,7 +225,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "26",
+    "stop_id": "A26",
     "stop_name": "Avenida Aranzana 39",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.618090621705676",
@@ -234,7 +234,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "27",
+    "stop_id": "A27",
     "stop_name": "Avenida Aranzana 29",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.61913662053054",
@@ -243,7 +243,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "28",
+    "stop_id": "A28",
     "stop_name": "Avenida Aranzana frente IESO Arroyo",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.62160796212789",
@@ -252,7 +252,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "29",
+    "stop_id": "A29",
     "stop_name": "Avenida Aranzana 9",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.6229227129358",
@@ -261,7 +261,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "30",
+    "stop_id": "A30",
     "stop_name": "Calle Picones 15 junto Glorieta del Cañazo",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.624719135719246",
@@ -270,7 +270,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "31",
+    "stop_id": "A31",
     "stop_name": "Plaza de España esquina Ayuntamiento",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.6256671414357",
@@ -279,7 +279,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "32",
+    "stop_id": "A32",
     "stop_name": "Calle Almendrera frente CEIP Raimundo de Blas",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.62690139084925",
@@ -288,7 +288,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "33",
+    "stop_id": "A33",
     "stop_name": "Calle Almendrera 16 Casa de Cultura",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.6294034378373",
@@ -297,7 +297,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "34",
+    "stop_id": "A34",
     "stop_name": "Calle Camino de Zaratán 40A",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.6303636059439",
@@ -306,7 +306,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "35",
+    "stop_id": "A35",
     "stop_name": "Calle Camino de Zaratán 22",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.62795547980966",
@@ -315,7 +315,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "36",
+    "stop_id": "A36",
     "stop_name": "Calle Camino de Zaratán 2",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.6255792319001",
@@ -324,7 +324,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "37",
+    "stop_id": "A37",
     "stop_name": "Avenida de Medina del Campo 15 frente Centro de Salud Arturo Eyries",
     "stop_desc": "Valladolid",
     "stop_lat": "41.63350817439094",
@@ -333,7 +333,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "38",
+    "stop_id": "A38",
     "stop_name": "Paseo de Zorrilla 65 frente El Corte Inglés",
     "stop_desc": "Valladolid",
     "stop_lat": "41.63699379460141",
@@ -342,7 +342,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "39",
+    "stop_id": "A39",
     "stop_name": "Paseo Filipinos esquina Paseo Zorrilla",
     "stop_desc": "Valladolid",
     "stop_lat": "41.64469738249756",
@@ -351,7 +351,34 @@
     "stop_url": ""
   },
   {
-    "stop_id": "40",
+    "stop_id": "R1",
+    "stop_name": "Estación de Autobuses de Valladolid",
+    "stop_desc": "Valladolid",
+    "stop_lat": "41.64194417330925",
+    "stop_lon": "-4.733347610184092",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "R2",
+    "stop_name": "Paseo de Zorrilla 130 junto El Corte Inglés",
+    "stop_desc": "Valladolid",
+    "stop_lat": "41.6370338099999",
+    "stop_lon": "-4.73931514200001",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "R3",
+    "stop_name": "Avenida de Medina del Campo esquina Centro de Salud",
+    "stop_desc": "Valladolid",
+    "stop_lat": "41.63366909011777",
+    "stop_lon": "-4.7475832405787095",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "R4",
     "stop_name": "Calle Camino de Zaratán 2",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.6255413899594",
@@ -360,7 +387,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "41",
+    "stop_id": "R5",
     "stop_name": "Calle Camino de Zaratán 22",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.628020638431614",
@@ -369,7 +396,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "42",
+    "stop_id": "R6",
     "stop_name": "Calle Clavel 10",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.6284799531758",
@@ -378,7 +405,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "43",
+    "stop_id": "R7",
     "stop_name": "Calle Clavel frente Casa de Cultura",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.628248572152806",
@@ -387,7 +414,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "44",
+    "stop_id": "R8",
     "stop_name": "Calle Almendrera junto CEIP Raimundo de Blas",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.626957185279224",
@@ -396,7 +423,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "45",
+    "stop_id": "R9",
     "stop_name": "Plaza de España frente Ayuntamiento",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.625662881088985",
@@ -405,7 +432,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "46",
+    "stop_id": "R10",
     "stop_name": "Calle Picones 8 junto Farmacia",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.62491010999743",
@@ -414,7 +441,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "47",
+    "stop_id": "R11",
     "stop_name": "Avenida Aranzana 9",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.623159307002155",
@@ -423,7 +450,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "48",
+    "stop_id": "R12",
     "stop_name": "Avenida Aranzana junto IESO Arroyo",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.62181949761841",
@@ -432,7 +459,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "49",
+    "stop_id": "R13",
     "stop_name": "Avenida Aranzana 29",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.619256176696574",
@@ -441,7 +468,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "50",
+    "stop_id": "R14",
     "stop_name": "Avenida Aranzana 37",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.618296153186385",
@@ -450,160 +477,34 @@
     "stop_url": ""
   },
   {
-    "stop_id": "51",
-    "stop_name": "Calle Arnaldo Vilanova frente Centro Deportivo",
+    "stop_id": "R15",
+    "stop_name": "Calle Ramón y Cajal junto Rotonda de los Olivos",
     "stop_desc": "Arroyo de la Encomienda",
-    "stop_lat": "41.62041983150107",
-    "stop_lon": "-4.801114889095113",
+    "stop_lat": "41.62266955552133",
+    "stop_lon": "-4.7957194057007815",
     "zone_id": "",
     "stop_url": ""
   },
   {
-    "stop_id": "52",
-    "stop_name": "Avenida de Valdezarce 1",
+    "stop_id": "R16",
+    "stop_name": "Centro Comercial Rio Shopping",
     "stop_desc": "Arroyo de la Encomienda",
-    "stop_lat": "41.6182752",
-    "stop_lon": "-4.8120507",
+    "stop_lat": "41.63076537148553",
+    "stop_lon": "-4.787954223322628",
     "zone_id": "",
     "stop_url": ""
   },
   {
-    "stop_id": "53",
-    "stop_name": "Calle Juan de la Cierva junto Campos de Rugby",
+    "stop_id": "R17",
+    "stop_name": "Calle Ramón y Cajal frente Rotonda de los Olivos",
     "stop_desc": "Arroyo de la Encomienda",
-    "stop_lat": "41.6158538",
-    "stop_lon": "-4.8037428",
+    "stop_lat": "41.6226107692105",
+    "stop_lon": "-4.795997925096869",
     "zone_id": "",
     "stop_url": ""
   },
   {
-    "stop_id": "54",
-    "stop_name": "Cale Ramón y Cajal junto Rotonda Alboroque",
-    "stop_desc": "Arroyo de la Encomienda",
-    "stop_lat": "41.617533465692894",
-    "stop_lon": " -4.796953500083343",
-    "zone_id": "",
-    "stop_url": ""
-  },
-  {
-    "stop_id": "55",
-    "stop_name": "Calle Ramón y Cajal frente edificio ADE",
-    "stop_desc": "Arroyo de la Encomienda",
-    "stop_lat": "41.6147495",
-    "stop_lon": "-4.7986346",
-    "zone_id": "",
-    "stop_url": ""
-  },
-  {
-    "stop_id": "56",
-    "stop_name": "Avenida de José Luís Lasa junto Centro Deportivo La Vega",
-    "stop_desc": "Arroyo de la Encomienda",
-    "stop_lat": "41.6109561",
-    "stop_lon": "-4.7910782",
-    "zone_id": "",
-    "stop_url": ""
-  },
-  {
-    "stop_id": "57",
-    "stop_name": "Avenida de José Luís Lasa 16",
-    "stop_desc": "Arroyo de la Encomienda",
-    "stop_lat": "41.61158372333509",
-    "stop_lon": "-4.789211512870745",
-    "zone_id": "",
-    "stop_url": ""
-  },
-  {
-    "stop_id": "58",
-    "stop_name": "Paseo de Juan Carlos I",
-    "stop_desc": "Arroyo de la Encomienda",
-    "stop_lat": "41.61330109314556",
-    "stop_lon": "-4.785326628128819",
-    "zone_id": "",
-    "stop_url": ""
-  },
-  {
-    "stop_id": "59",
-    "stop_name": "Avenida de Colón 82 junto Multiusos de la Vega",
-    "stop_desc": "Arroyo de la Encomienda",
-    "stop_lat": "41.61245617973121",
-    "stop_lon": "-4.78306888601516",
-    "zone_id": "",
-    "stop_url": ""
-  },
-  {
-    "stop_id": "60",
-    "stop_name": "Avenida de Colón 132 esquina Calle Bartolomé de las Casas",
-    "stop_desc": "Arroyo de la Encomienda",
-    "stop_lat": "41.617036802379815",
-    "stop_lon": "-4.779238963469687",
-    "zone_id": "",
-    "stop_url": ""
-  },
-  {
-    "stop_id": "61",
-    "stop_name": "Avenida de Colón 175 junto pistas polideportivas",
-    "stop_desc": "Arroyo de la Encomienda",
-    "stop_lat": "41.618702822390745",
-    "stop_lon": "-4.7756200339207915",
-    "zone_id": "",
-    "stop_url": ""
-  },
-  {
-    "stop_id": "62",
-    "stop_name": "Calle Federación de Fútbol",
-    "stop_desc": "Arroyo de la Encomienda",
-    "stop_lat": "41.62176428419433",
-    "stop_lon": "-4.774271943178186",
-    "zone_id": "",
-    "stop_url": ""
-  },
-  {
-    "stop_id": "63",
-    "stop_name": "Avenida de Salamanca junto Hipercor",
-    "stop_desc": "Arroyo de la Encomienda",
-    "stop_lat": "41.6245375",
-    "stop_lon": "-4.7674427",
-    "zone_id": "",
-    "stop_url": ""
-  },
-  {
-    "stop_id": "64",
-    "stop_name": "Paseo Isabel la Católica Plaza Poniente",
-    "stop_desc": "Valladolid",
-    "stop_lat": "41.65332633377535",
-    "stop_lon": "-4.732087430634557",
-    "zone_id": "",
-    "stop_url": ""
-  },
-  {
-    "stop_id": "65",
-    "stop_name": "Carretera de Segovia frente Universidad",
-    "stop_desc": "Valladolid",
-    "stop_lat": "41.62686046210941",
-    "stop_lon": "-4.717611177303284",
-    "zone_id": "",
-    "stop_url": ""
-  },
-  {
-    "stop_id": "66",
-    "stop_name": "Plaza de Santa Cruz",
-    "stop_desc": "Valladolid",
-    "stop_lat": "41.651057",
-    "stop_lon": "-4.7199099999",
-    "zone_id": "",
-    "stop_url": ""
-  },
-  {
-    "stop_id": "67",
-    "stop_name": "Paseo Prado de La Magdalena 18 Filosofía y Letras",
-    "stop_desc": "Valladolid",
-    "stop_lat": "41.65727708975689",
-    "stop_lon": "-4.713803732604026",
-    "zone_id": "",
-    "stop_url": ""
-  },
-  {
-    "stop_id": "68",
+    "stop_id": "R18",
     "stop_name": "Calle Arnaldo Vilanova junto CEIP Kantica",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.62194050398611",
@@ -612,7 +513,16 @@
     "stop_url": ""
   },
   {
-    "stop_id": "69",
+    "stop_id": "R19",
+    "stop_name": "Calle Arnaldo Vilanova frente Centro Deportivo",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.62041983150107",
+    "stop_lon": "-4.801114889095113",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "R20",
     "stop_name": "Avenida Aguachales 15 esquina Calle Estefanía",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.62196342383126",
@@ -621,7 +531,7 @@
     "stop_url": ""
   },
   {
-    "stop_id": "70",
+    "stop_id": "R21",
     "stop_name": "Camino Viejo frente Campo de Golf",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.62078368511606",
@@ -630,7 +540,16 @@
     "stop_url": ""
   },
   {
-    "stop_id": "71",
+    "stop_id": "R22",
+    "stop_name": "Calle Almazara 11",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.6195616",
+    "stop_lon": "-4.8144399",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "R23",
     "stop_name": "Avenida Valdezarce esquina Calle Almazara",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.61833626943672",
@@ -639,7 +558,16 @@
     "stop_url": ""
   },
   {
-    "stop_id": "72",
+    "stop_id": "R24",
+    "stop_name": "Calle Juan de la Cierva junto Campos de Rugby",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.6158538",
+    "stop_lon": "-4.8037428",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "R25",
     "stop_name": "Calle Juan de la Cierva esquina Calle Torres Quevedo",
     "stop_desc": "Arroyo de la Encomienda",
     "stop_lat": "41.61819553732944",
@@ -648,20 +576,731 @@
     "stop_url": ""
   },
   {
-    "stop_id": "73",
-    "stop_name": "Calle Arnaldo Vilanova junto CEIP Kantica",
+    "stop_id": "R26",
+    "stop_name": "Calle Ramón y Cajal junto Rotonda Alboroque",
     "stop_desc": "Arroyo de la Encomienda",
-    "stop_lat": "41.62194431565437",
-    "stop_lon": " -4.79777715455277",
+    "stop_lat": "41.617533465692894",
+    "stop_lon": " -4.796953500083343",
     "zone_id": "",
     "stop_url": ""
   },
   {
-    "stop_id": "74",
+    "stop_id": "R27",
+    "stop_name": "Calle Ramón y Cajal frente edificio ADE",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.6147495",
+    "stop_lon": "-4.7986346",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "R28",
+    "stop_name": "Calle Presentación junto La Vaca",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.61112763974851",
+    "stop_lon": "-4.7972101390006445",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "R29",
+    "stop_name": "Avenida de José Luís Lasa junto Centro Deportivo La Vega",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.6109561",
+    "stop_lon": "-4.7910782",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "R30",
+    "stop_name": "Avenida de José Luís Lasa 16",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.61158372333509",
+    "stop_lon": "-4.789211512870745",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "R31",
+    "stop_name": "Paseo de Juan Carlos I",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.61330109314556",
+    "stop_lon": "-4.785326628128819",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "R32",
+    "stop_name": "Avenida de Colón 82 junto Multiusos de la Vega",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.61245617973121",
+    "stop_lon": "-4.78306888601516",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "R33",
+    "stop_name": "Avenida de Colón 132 esquina Calle Bartolomé de las Casas",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.617036802379815",
+    "stop_lon": "-4.779238963469687",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "R34",
+    "stop_name": "Avenida de Colón 175 junto pistas polideportivas",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.618702822390745",
+    "stop_lon": "-4.7756200339207915",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "R35",
+    "stop_name": "Calle Federación de Fútbol",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.62176428419433",
+    "stop_lon": "-4.774271943178186",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "R36",
+    "stop_name": "Avenida de Salamanca junto Hipercor",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.6245375",
+    "stop_lon": "-4.7674427",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "R37",
+    "stop_name": "Avenida de Medina del Campo 15 frente Centro de Salud Arturo Eyries",
+    "stop_desc": "Valladolid",
+    "stop_lat": "41.63350817439094",
+    "stop_lon": "-4.74744076078037",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "R38",
+    "stop_name": "Paseo de Zorrilla 65 frente El Corte Inglés",
+    "stop_desc": "Valladolid",
+    "stop_lat": "41.63699379460141",
+    "stop_lon": " -4.738941465288063",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "R39",
+    "stop_name": "Paseo Filipinos esquina Paseo Zorrilla",
+    "stop_desc": "Valladolid",
+    "stop_lat": "41.6446993777185",
+    "stop_lon": "-4.73290763723593",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B1",
+    "stop_name": "Paseo Isabel la Católica Plaza Poniente",
+    "stop_desc": "Valladolid",
+    "stop_lat": "41.6533270395783",
+    "stop_lon": "-4.73208799966472",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B2",
+    "stop_name": "Estación de Autobuses de Valladolid",
+    "stop_desc": "Valladolid",
+    "stop_lat": "41.64194417330925",
+    "stop_lon": "-4.733347610184092",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B3",
+    "stop_name": "Paseo de Zorrilla 130 junto El Corte Inglés",
+    "stop_desc": "Valladolid",
+    "stop_lat": "41.6370338099999",
+    "stop_lon": "-4.73931514200001",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B4",
+    "stop_name": "Avenida de Medina del Campo esquina Centro de Salud",
+    "stop_desc": "Valladolid",
+    "stop_lat": "41.63366909011777",
+    "stop_lon": "-4.7475832405787095",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B5",
+    "stop_name": "Calle Camino de Zaratán 2",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.6255413899594",
+    "stop_lon": "-4.76669989138099",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B6",
+    "stop_name": "Calle Camino de Zaratán 22",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.628020638431614",
+    "stop_lon": "-4.769836468327265",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B7",
+    "stop_name": "Calle Clavel 10",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.6284799531758",
+    "stop_lon": "-4.772180609951409",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B8",
+    "stop_name": "Calle Clavel frente Casa de Cultura",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.628248572152806",
+    "stop_lon": "-4.775097606405461",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B9",
+    "stop_name": "Calle Almendrera junto CEIP Raimundo de Blas",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.626957185279224",
+    "stop_lon": "-4.775775612741133",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B10",
+    "stop_name": "Plaza de España frente Ayuntamiento",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.625662881088985",
+    "stop_lon": "-4.773932062094718",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B11",
+    "stop_name": "Calle Picones 8 junto Farmacia",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.62491010999743",
+    "stop_lon": "-4.776759322344456",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B12",
+    "stop_name": "Avenida Aranzana 9",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.623159307002155",
+    "stop_lon": "-4.781835155198987",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B13",
+    "stop_name": "Avenida Aranzana junto IESO Arroyo",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.62181949761841",
+    "stop_lon": "-4.785730315109215",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B14",
+    "stop_name": "Avenida Aranzana 29",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.619256176696574",
+    "stop_lon": "-4.793167357662091",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B15",
+    "stop_name": "Avenida Aranzana 37",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.618296153186385",
+    "stop_lon": "-4.795925786211147",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B16",
+    "stop_name": "Calle Ramón y Cajal junto Rotonda de los Olivos",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.62266955552133",
+    "stop_lon": "-4.7957194057007815",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B17",
+    "stop_name": "Centro Comercial Rio Shopping",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.63076537148553",
+    "stop_lon": "-4.787954223322628",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B18",
+    "stop_name": "Calle Ramón y Cajal frente Rotonda de los Olivos",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.6226107692105",
+    "stop_lon": "-4.795997925096869",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B19",
+    "stop_name": "Calle Arnaldo Vilanova junto CEIP Kantica",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.62194050398611",
+    "stop_lon": "-4.797760359203861",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B20",
+    "stop_name": "Calle Arnaldo Vilanova frente Centro Deportivo",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.62041983150107",
+    "stop_lon": "-4.801114889095113",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B21",
+    "stop_name": "Avenida Aguachales 15 esquina Calle Estefanía",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.62196342383126",
+    "stop_lon": "-4.804114740105416",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B22",
+    "stop_name": "Camino Viejo frente Campo de Golf",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.62078368511606",
+    "stop_lon": "-4.80889065333635",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B23",
+    "stop_name": "Calle Almazara 11",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.6195616",
+    "stop_lon": "-4.8144399",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B24",
+    "stop_name": "Avenida Valdezarce esquina Calle Almazara",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.61833626943672",
+    "stop_lon": "-4.8120868606719815",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B25",
+    "stop_name": "Calle Juan de la Cierva junto Campos de Rugby",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.6158538",
+    "stop_lon": "-4.8037428",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B26",
+    "stop_name": "Calle Juan de la Cierva esquina Calle Torres Quevedo",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.61819553732944",
+    "stop_lon": "-4.800726122106995",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B27",
+    "stop_name": "Calle Ramón y Cajal junto Rotonda Alboroque",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.617533465692894",
+    "stop_lon": "-4.796953500083343",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B28",
+    "stop_name": "Calle Ramón y Cajal frente edificio ADE",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.6147495",
+    "stop_lon": "-4.7986346",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B29",
+    "stop_name": "Calle Presentación junto La Vaca",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.61112763974851",
+    "stop_lon": "-4.7972101390006445",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B30",
+    "stop_name": "Avenida de José Luís Lasa junto Centro Deportivo La Vega",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.6109561",
+    "stop_lon": "-4.7910782",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B31",
+    "stop_name": "Avenida de José Luís Lasa 16",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.61158372333509",
+    "stop_lon": "-4.789211512870745",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B32",
+    "stop_name": "Paseo de Juan Carlos I",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.61330109314556",
+    "stop_lon": "-4.785326628128819",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B33",
+    "stop_name": "Avenida de Colón 82 junto Multiusos de la Vega",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.61245617973121",
+    "stop_lon": "-4.78306888601516",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B34",
+    "stop_name": "Avenida de Colón 132 esquina Calle Bartolomé de las Casas",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.617036802379815",
+    "stop_lon": "-4.779238963469687",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B35",
+    "stop_name": "Avenida de Colón 175 junto pistas polideportivas",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.618702822390745",
+    "stop_lon": "-4.7756200339207915",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B36",
+    "stop_name": "Calle Federación de Fútbol",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.62176428419433",
+    "stop_lon": "-4.774271943178186",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B37",
+    "stop_name": "Avenida de Salamanca junto Hipercor",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.6245375",
+    "stop_lon": "-4.7674427",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B38",
+    "stop_name": "Avenida de Medina del Campo 15 frente Centro de Salud Arturo Eyries",
+    "stop_desc": "Valladolid",
+    "stop_lat": "41.63350817439094",
+    "stop_lon": "-4.74744076078037",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "B39",
+    "stop_name": "Paseo de Zorrilla 65 frente El Corte Inglés",
+    "stop_desc": "Valladolid",
+    "stop_lat": "41.63699379460141",
+    "stop_lon": "-4.738941465288063",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VI1",
+    "stop_name": "Plaza de España frente Ayuntamiento",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.625662881088985",
+    "stop_lon": "-4.773932062094718",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VI2",
+    "stop_name": "Avenida Aranzana junto IESO Arroyo",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.62181949761841",
+    "stop_lon": "-4.785730315109215",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VI3",
+    "stop_name": "Avenida Aranzana 37",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.618296153186385",
+    "stop_lon": "-4.795925786211147",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VI4",
+    "stop_name": "Avenida Aguachales 15 esquina Calle Estefanía",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.62196342383126",
+    "stop_lon": " -4.804114740105416",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VI5",
+    "stop_name": "Avenida Valdezarce esquina Calle Almazara",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.61833626943672",
+    "stop_lon": "-4.8120868606719815",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VI6",
+    "stop_name": "Calle Presentación junto La Vaca",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.61112763974851",
+    "stop_lon": "-4.7972101390006445",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VI7",
+    "stop_name": "Paseo de Juan Carlos I",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.61330109314556",
+    "stop_lon": "-4.785326628128819",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VI8",
+    "stop_name": "Avenida de Colón 132 esquina Calle Bartolomé de las Casas",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.617036802379815",
+    "stop_lon": "-4.779238963469687",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VI9",
+    "stop_name": "Avenida de Colón 175 junto pistas polideportivas",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.618702822390745",
+    "stop_lon": "-4.7756200339207915",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VI10",
+    "stop_name": "Avenida de Salamanca junto Hipercor",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.6245375",
+    "stop_lon": "-4.7674427",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VI11",
+    "stop_name": "Carretera de Segovia frente Universidad",
+    "stop_desc": "Valladolid",
+    "stop_lat": "41.62686046210941",
+    "stop_lon": "-4.717611177303284",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VI12",
+    "stop_name": "Plaza de Santa Cruz",
+    "stop_desc": "Valladolid",
+    "stop_lat": "41.651057",
+    "stop_lon": "-4.7199099999",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VI13",
+    "stop_name": "Paseo Prado de La Magdalena 18 Filosofía y Letras",
+    "stop_desc": "Valladolid",
+    "stop_lat": "41.65727708975689",
+    "stop_lon": "-4.713803732604026",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VI14",
     "stop_name": "Camino del Cementerio 35 junto Campus",
     "stop_desc": "Valladolid",
     "stop_lat": "41.66496",
     "stop_lon": " -4.70562",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VV1",
+    "stop_name": "Plaza de Santa Cruz",
+    "stop_desc": "Valladolid",
+    "stop_lat": "41.651057",
+    "stop_lon": "-4.7199099999",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VV2",
+    "stop_name": "Paseo Prado de La Magdalena 18 Filosofía y Letras",
+    "stop_desc": "Valladolid",
+    "stop_lat": "41.65727708975689",
+    "stop_lon": "-4.713803732604026",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VV3",
+    "stop_name": "Camino del Cementerio 35 junto Campus",
+    "stop_desc": "Valladolid",
+    "stop_lat": "41.66496",
+    "stop_lon": " -4.70562",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VV4",
+    "stop_name": "Carretera de Segovia frente Universidad",
+    "stop_desc": "Valladolid",
+    "stop_lat": "41.62686046210941",
+    "stop_lon": "-4.717611177303284",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VV5",
+    "stop_name": "Avenida de Salamanca junto Cash IFA",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.623899416773",
+    "stop_lon": "-4.76992451628611",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VV6",
+    "stop_name": "Plaza de España frente Ayuntamiento",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.625662881088985",
+    "stop_lon": "-4.773932062094718",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VV7",
+    "stop_name": "Avenida Aranzana junto IESO Arroyo",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.62181949761841",
+    "stop_lon": "-4.785730315109215",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VV8",
+    "stop_name": "Avenida Aranzana 37",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.618296153186385",
+    "stop_lon": "-4.795925786211147",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VV9",
+    "stop_name": "Avenida Aguachales 15 esquina Calle Estefanía",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.62196342383126",
+    "stop_lon": " -4.804114740105416",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VV10",
+    "stop_name": "Avenida Valdezarce esquina Calle Almazara",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.61833626943672",
+    "stop_lon": "-4.8120868606719815",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VV11",
+    "stop_name": "Calle Presentación junto La Vaca",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.61112763974851",
+    "stop_lon": "-4.7972101390006445",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VV12",
+    "stop_name": "Paseo de Juan Carlos I",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.61330109314556",
+    "stop_lon": "-4.785326628128819",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VV13",
+    "stop_name": "Avenida de Colón 132 esquina Calle Bartolomé de las Casas",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.617036802379815",
+    "stop_lon": "-4.779238963469687",
+    "zone_id": "",
+    "stop_url": ""
+  },
+  {
+    "stop_id": "VV14",
+    "stop_name": "Avenida de Colón 175 junto pistas polideportivas",
+    "stop_desc": "Arroyo de la Encomienda",
+    "stop_lat": "41.618702822390745",
+    "stop_lon": "-4.7756200339207915",
     "zone_id": "",
     "stop_url": ""
   }

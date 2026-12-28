@@ -24,7 +24,31 @@ const FANOUT_CONCURRENCY = 8;
 const STATIC_BASE = Deno.env?.get("STATIC_BASE") || "https://arroyobus-api.lovable.app/gtfs";
 const STATIC_TTL_MS = 5 * 60_000;
 
-interface StaticStopTime { stopId: string; sequence: number; arrival: number; departure: number; }
+// The static GTFS gives every line its own stop_id for a shared physical stop
+// (A12, R28, B29...), while the operator API reports one id per physical stop.
+// Operator stop id -> static stop_ids. Unknown ids are compared as they are.
+const OPERATOR_STOPS: Record<string, string> = {
+  "1":"A1 B2 R1", "2":"A2 B3 R2", "3":"A3 B4 R3", "4":"A4 VV5", "5":"A5", "6":"A6", "7":"A7", "8":"A8",
+  "9":"A9", "10":"A10", "11":"A11", "12":"A12 B29 R28 VI6 VV11", "13":"A13", "14":"A14", "15":"A15",
+  "16":"A16", "17":"A17", "18":"A18 B23 R22", "19":"A19", "20":"A20", "21":"A21", "22":"A22",
+  "23":"A23 B16 R15", "24":"A24 B17 R16", "25":"A25 B18 R17", "26":"A26", "27":"A27", "28":"A28", "29":"A29",
+  "30":"A30", "31":"A31", "32":"A32", "33":"A33", "34":"A34", "35":"A35", "36":"A36", "37":"A37 B38 R37",
+  "38":"A38 B39 R38", "39":"A39 R39", "40":"B5 R4", "41":"B6 R5", "42":"B7 R6", "43":"B8 R7", "44":"B9 R8",
+  "45":"B10 R9 VI1 VV6", "46":"B11 R10", "47":"B12 R11", "48":"B13 R12 VI2 VV7", "49":"B14 R13",
+  "50":"B15 R14 VI3 VV8", "51":"B20 R19", "53":"B25 R24", "54":"B27 R26", "55":"B28 R27", "56":"B30 R29",
+  "57":"B31 R30", "58":"B32 R31 VI7 VV12", "59":"B33 R32", "60":"B34 R33 VI8 VV13", "61":"B35 R34 VI9 VV14",
+  "62":"B36 R35", "63":"B37 R36 VI10", "64":"B1", "65":"VI11 VV4", "66":"VI12 VV1", "67":"VI13 VV2",
+  "68":"B19 R18", "69":"B21 R20 VI4 VV9", "70":"B22 R21", "71":"B24 R23 VI5 VV10", "72":"B26 R25",
+  "74":"VI14 VV3",
+};
+const OPERATOR_STOP_BY_STATIC = new Map<string, string>(
+  Object.entries(OPERATOR_STOPS).flatMap(([operatorId, ids]) => ids.split(" ").map((id) => [id, operatorId] as [string, string])),
+);
+/** Operator (ActioSAE) stop id behind a static GTFS stop_id. */
+export function operatorStopId(staticStopId: string): string {
+  return OPERATOR_STOP_BY_STATIC.get(staticStopId) ?? staticStopId;
+}
+interface StaticStopTime { stopId: string; operatorStopId?: string; sequence: number; arrival: number; departure: number; }
 interface StaticTrip {
   tripId: string;
   routeId: string;
@@ -88,7 +112,7 @@ async function getStaticGtfs(): Promise<StaticGtfs | null> {
       if (!tid || !sid) continue;
       const seq = Number(st["stop_sequence"]);
       if (Number.isNaN(seq)) continue;
-      const occurrence = { stopId: sid, sequence: seq, arrival: scheduleSeconds(st["arrival_time"] || st["departure_time"]), departure: scheduleSeconds(st["departure_time"] || st["arrival_time"]) };
+      const occurrence = { stopId: sid, operatorStopId: operatorStopId(sid), sequence: seq, arrival: scheduleSeconds(st["arrival_time"] || st["departure_time"]), departure: scheduleSeconds(st["departure_time"] || st["arrival_time"]) };
       if (Number.isFinite(occurrence.arrival) && Number.isFinite(occurrence.departure)) {
         const list = data.stopTimes.get(tid) ?? []; list.push(occurrence); data.stopTimes.set(tid,list);
       }
@@ -158,6 +182,7 @@ interface Normalized extends Arrival {
   staticRouteId?: string;
   staticDirectionId?: number;
   staticStopSequence?: number;
+  staticStopId?: string;
   startDate?: string;
   startTime?: string;
 }
@@ -217,7 +242,7 @@ export function resolveRealtimeArrival(g: StaticGtfs, a: Arrival, now: number) {
     const times = g.stopTimes.get(trip.tripId) ?? [];
     if (!times.length) continue;
     const epoch = scheduleEpoch(date);
-    for (const stop of times.filter(s => s.stopId === a.stopId)) {
+    for (const stop of times.filter(s => (s.operatorStopId ?? operatorStopId(s.stopId)) === a.stopId)) {
       const error = Math.abs(event-(epoch+stop.arrival));
       if (error > 1800 || (best && error >= best.error)) continue;
       best = { trip,stop,date,error,start: epoch+times[0].departure,end: epoch+times[times.length-1].arrival };
@@ -289,7 +314,8 @@ function encStopTimeUpdate(a: Normalized): Uint8Array | null {
   if (a.staticStopSequence !== undefined) w.tagVarint(1, a.staticStopSequence);
   if (arrTs !== null) w.tagMessage(2, encStopTimeEvent(arrTs)); // arrival
   if (depTs !== null) w.tagMessage(3, encStopTimeEvent(depTs)); // departure
-  if (a.stopId) w.tagString(4, a.stopId); // stop_id
+  const stopId = a.staticStopId ?? a.stopId;
+  if (stopId) w.tagString(4, stopId); // stop_id from stops.txt
   // schedule_relationship: SCHEDULED (0)
   w.tagVarint(5, 0);
   return w.bytes();
@@ -461,7 +487,7 @@ async function buildByTrip(): Promise<Map<string, Normalized[]>> {
     const key = `${match.trip.tripId}:${match.date}`;
     const list = byTrip.get(key) ?? [];
     list.push({ ...a, staticRouteId: match.trip.routeId, staticDirectionId: match.trip.directionId,
-      staticStopSequence: match.stop.sequence, startDate: match.date, startTime: match.trip.startTime });
+      staticStopSequence: match.stop.sequence, staticStopId: match.stop.stopId, startDate: match.date, startTime: match.trip.startTime });
     byTrip.set(key,list);
   }
   for (const [key,arrivals] of byTrip) {
@@ -506,7 +532,7 @@ Deno.serve(async (req) => {
                 (a.staticStopSequence ?? Number(a.stopSequence ?? 0)) -
                 (b.staticStopSequence ?? Number(b.stopSequence ?? 0)))
               .map((a) => ({
-                stop_id: a.stopId,
+                stop_id: a.staticStopId ?? a.stopId,
                 stop_sequence: a.staticStopSequence,
                 arrival: parseTs(a.arrivalTime) !== null ? { time: parseTs(a.arrivalTime) } : undefined,
                 departure: parseTs(a.departureTime) !== null ? { time: parseTs(a.departureTime) } : undefined,

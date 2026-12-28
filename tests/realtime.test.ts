@@ -22,10 +22,10 @@ const g = {
   services: new Map(rows('calendar').map(c=>[c.service_id,{days:['sunday','monday','tuesday','wednesday','thursday','friday','saturday'].map(d=>Number(c[d])),start:c.start_date,end:c.end_date}])),
   exceptions: new Map(rows('calendar_dates').map(c=>[`${c.service_id}|${c.date}`,Number(c.exception_type)])),
 };
-const now = Date.parse('2026-12-05T17:20:22Z')/1000;
-const current = {tripId:'A42',stopId:'12',route:{routeId:'Azul'},vehicleId:'6355',gpsTimestamp:'2026-12-05T17:20:22Z',arrivalTime:'2026-12-05T17:22:09Z',isEstimated:true,isAproximated:false};
+const now = Date.parse('2027-01-09T17:20:22Z')/1000;
+const current = {tripId:'A42',stopId:'12',route:{routeId:'Azul'},vehicleId:'6355',gpsTimestamp:'2027-01-09T17:20:22Z',arrivalTime:'2027-01-09T17:22:09Z',isEstimated:true,isAproximated:false};
 test('current Azul trip wins over future Roja with the same GPS in either input order', () => {
-  const future = {...current,tripId:'R46',route:{routeId:'Roja'},arrivalTime:'2026-12-05T20:07:00Z',isEstimated:false};
+  const future = {...current,tripId:'R46',route:{routeId:'Roja'},arrivalTime:'2027-01-09T20:07:00Z',isEstimated:false};
   for (const module of [vp,tu]) for (const list of [[future,current],[current,future]]) {
     expect(module.selectRealtimeVehicle(list,g,now)?.tripId).toBe('A42');
   }
@@ -34,12 +34,12 @@ test('a trip id cannot override a conflicting upstream color/route', () => {
   for (const module of [vp,tu]) expect(module.resolveRealtimeArrival(g,{...current,route:{routeId:'Roja'}},now)).toBeNull();
 });
 test('return to stop 1 resolves to sequence 40, not the first occurrence', () => {
-  for (const module of [vp,tu]) expect(module.resolveRealtimeArrival(g,{...current,stopId:'1',arrivalTime:'2026-12-05T18:01:35Z'},now)?.stop.sequence).toBe(40);
+  for (const module of [vp,tu]) expect(module.resolveRealtimeArrival(g,{...current,stopId:'1',arrivalTime:'2027-01-09T18:01:35Z'},now)?.stop.sequence).toBe(40);
 });
 test('expired and future GPS is not reported as fresh', () => {
   for (const module of [vp,tu]) {
-    expect(module.freshRealtimeGps({...current,gpsTimestamp:'2026-12-05T16:16:30Z'},now)).toBe(false);
-    expect(module.freshRealtimeGps({...current,gpsTimestamp:'2026-12-05T18:20:22Z'},now)).toBe(false);
+    expect(module.freshRealtimeGps({...current,gpsTimestamp:'2027-01-09T16:16:30Z'},now)).toBe(false);
+    expect(module.freshRealtimeGps({...current,gpsTimestamp:'2027-01-09T18:20:22Z'},now)).toBe(false);
     expect(module.freshRealtimeGps(current,now)).toBe(true);
   }
 });
@@ -47,27 +47,41 @@ test('numeric timestamps are parsed as seconds and milliseconds, not calendar ye
   for (const module of [vp,tu]) {
     expect(module.parseRealtimeTimestamp(String(now))).toBe(now);
     expect(module.parseRealtimeTimestamp(String(now*1000))).toBe(now);
-    expect(module.parseRealtimeTimestamp('2026-12-05T18:20:22')).toBeNull();
+    expect(module.parseRealtimeTimestamp('2027-01-09T18:20:22')).toBeNull();
   }
 });
 test('calendar service is checked, including removal exceptions', () => {
   for (const module of [vp,tu]) {
-    expect(module.realtimeServiceActive(g,'sabados','20261205')).toBe(true);
-    expect(module.realtimeServiceActive(g,'laborales','20261205')).toBe(false);
-    expect(module.realtimeServiceActive(g,'laborales','20261202')).toBe(true);
+    expect(module.realtimeServiceActive(g,'sabados','20270109')).toBe(true);
+    expect(module.realtimeServiceActive(g,'laborales','20270109')).toBe(false);
+    expect(module.realtimeServiceActive(g,'laborales','20270107')).toBe(true);
     expect(module.realtimeServiceActive(g,'laborales','20261225')).toBe(false);
     expect(module.realtimeServiceActive(g,'sabados','20261114')).toBe(false);
-    expect(module.realtimeServiceActive(g,'missing','20261205')).toBe(false);
+    expect(module.realtimeServiceActive(g,'missing','20270109')).toBe(false);
   }
 });
 test('both legitimate visits to the same stop survive and backwards departures do not', () => {
   const list = [
-    {...current,stopId:'1',staticStopSequence:1,arrivalTime:'2026-12-05T17:00:00Z'},
-    {...current,stopId:'1',staticStopSequence:40,arrivalTime:'2026-12-05T18:01:00Z'},
-    {...current,staticStopSequence:41,arrivalTime:'2026-12-05T18:02:00Z',departureTime:'2026-12-05T18:00:00Z'},
+    {...current,stopId:'1',staticStopSequence:1,arrivalTime:'2027-01-09T17:00:00Z'},
+    {...current,stopId:'1',staticStopSequence:40,arrivalTime:'2027-01-09T18:01:00Z'},
+    {...current,staticStopSequence:41,arrivalTime:'2027-01-09T18:02:00Z',departureTime:'2027-01-09T18:00:00Z'},
   ];
   expect(tu.cleanRealtimeUpdates(list).map(a=>a.staticStopSequence)).toEqual([1,40]);
 });
 test('trip update timestamp preserves source observation instead of refreshing old data', () => {
-  expect(tu.predictionTimestamp([{...current,receivedAt:'2026-12-05T17:20:12Z'}],now)).toBe(Date.parse('2026-12-05T17:20:12Z')/1000);
+  expect(tu.predictionTimestamp([{...current,receivedAt:'2027-01-09T17:20:12Z'}],now)).toBe(Date.parse('2027-01-09T17:20:12Z')/1000);
+});
+test('operator stop ids resolve to the stop_id that the matched trip uses in stop_times', () => {
+  for (const module of [vp,tu]) {
+    expect(module.resolveRealtimeArrival(g,current,now)?.stop.stopId).toBe('A12');
+    expect(module.operatorStopId('R28')).toBe('12');
+    expect(module.operatorStopId('B5')).toBe('40');
+  }
+  for (const s of rows('stops')) expect(vp.operatorStopId(s.stop_id)).not.toBe(s.stop_id);
+});
+test('an alert on an operator stop reaches every line stop_id at that physical stop', async () => {
+  const alerts = await import('../supabase/functions/gtfs-rt-alerts/index');
+  const reference = { routeIds: g.routeIds, stopIds: g.stopIds, stopAliases: alerts.arroyoStopAliases() };
+  expect(alerts.selectorsFor({ alertId: 't', stops: ['12', 'A8', '999'] }, reference))
+    .toEqual(['A12','B29','R28','VI6','VV11','A8'].map(stopId => ({ stopId })));
 });

@@ -4,9 +4,9 @@
     "feed_publisher_url": "https://www.aytoarroyo.es/",
     "feed_lang": "es",
     "default_lang": "es",
-    "feed_start_date": "20261202",
+    "feed_start_date": "20261228",
     "feed_end_date": "20271231",
-    "feed_version": "22.3",
+    "feed_version": "23.0",
     "feed_contact_email": "transportes@aytoarroyo.es",
     "feed_contact_url": "https://www.aytoarroyo.es/index.php/donde-estamos"
   }
