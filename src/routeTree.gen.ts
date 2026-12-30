@@ -30,6 +30,8 @@ import { Route as StopsStopIdRouteImport } from './routes/stops.$stopId'
 import { Route as ApiPublicActioRouteImport } from './routes/api.public.actio'
 import { Route as ApiPublicAdsRouteImport } from './routes/api.public.ads'
 import { Route as ApiPublicAlertsRouteImport } from './routes/api.public.alerts'
+import { Route as ApiPublicAppPushRouteImport } from './routes/api.public.app-push'
+import { Route as ApiPublicAppPushDispatchRouteImport } from './routes/api.public.app-push-dispatch'
 import { Route as ApiPublicHealthRouteImport } from './routes/api.public.health'
 import { Route as ApiPublicHealthCollectRouteImport } from './routes/api.public.health-collect'
 import { Route as ApiPublicHealthHistoryRouteImport } from './routes/api.public.health-history'
@@ -144,6 +146,17 @@ const ApiPublicAlertsRoute = ApiPublicAlertsRouteImport.update({
   path: '/api/public/alerts',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAppPushRoute = ApiPublicAppPushRouteImport.update({
+  id: '/api/public/app-push',
+  path: '/api/public/app-push',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAppPushDispatchRoute =
+  ApiPublicAppPushDispatchRouteImport.update({
+    id: '/api/public/app-push-dispatch',
+    path: '/api/public/app-push-dispatch',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicHealthRoute = ApiPublicHealthRouteImport.update({
   id: '/api/public/health',
   path: '/api/public/health',
@@ -208,6 +221,8 @@ export interface FileRoutesByFullPath {
   '/api/public/actio': typeof ApiPublicActioRoute
   '/api/public/ads': typeof ApiPublicAdsRoute
   '/api/public/alerts': typeof ApiPublicAlertsRoute
+  '/api/public/app-push': typeof ApiPublicAppPushRoute
+  '/api/public/app-push-dispatch': typeof ApiPublicAppPushDispatchRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/api/public/health-collect': typeof ApiPublicHealthCollectRoute
   '/api/public/health-history': typeof ApiPublicHealthHistoryRoute
@@ -239,6 +254,8 @@ export interface FileRoutesByTo {
   '/api/public/actio': typeof ApiPublicActioRoute
   '/api/public/ads': typeof ApiPublicAdsRoute
   '/api/public/alerts': typeof ApiPublicAlertsRoute
+  '/api/public/app-push': typeof ApiPublicAppPushRoute
+  '/api/public/app-push-dispatch': typeof ApiPublicAppPushDispatchRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/api/public/health-collect': typeof ApiPublicHealthCollectRoute
   '/api/public/health-history': typeof ApiPublicHealthHistoryRoute
@@ -271,6 +288,8 @@ export interface FileRoutesById {
   '/api/public/actio': typeof ApiPublicActioRoute
   '/api/public/ads': typeof ApiPublicAdsRoute
   '/api/public/alerts': typeof ApiPublicAlertsRoute
+  '/api/public/app-push': typeof ApiPublicAppPushRoute
+  '/api/public/app-push-dispatch': typeof ApiPublicAppPushDispatchRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/api/public/health-collect': typeof ApiPublicHealthCollectRoute
   '/api/public/health-history': typeof ApiPublicHealthHistoryRoute
@@ -304,6 +323,8 @@ export interface FileRouteTypes {
     | '/api/public/actio'
     | '/api/public/ads'
     | '/api/public/alerts'
+    | '/api/public/app-push'
+    | '/api/public/app-push-dispatch'
     | '/api/public/health'
     | '/api/public/health-collect'
     | '/api/public/health-history'
@@ -335,6 +356,8 @@ export interface FileRouteTypes {
     | '/api/public/actio'
     | '/api/public/ads'
     | '/api/public/alerts'
+    | '/api/public/app-push'
+    | '/api/public/app-push-dispatch'
     | '/api/public/health'
     | '/api/public/health-collect'
     | '/api/public/health-history'
@@ -366,6 +389,8 @@ export interface FileRouteTypes {
     | '/api/public/actio'
     | '/api/public/ads'
     | '/api/public/alerts'
+    | '/api/public/app-push'
+    | '/api/public/app-push-dispatch'
     | '/api/public/health'
     | '/api/public/health-collect'
     | '/api/public/health-history'
@@ -397,6 +422,8 @@ export interface RootRouteChildren {
   ApiPublicActioRoute: typeof ApiPublicActioRoute
   ApiPublicAdsRoute: typeof ApiPublicAdsRoute
   ApiPublicAlertsRoute: typeof ApiPublicAlertsRoute
+  ApiPublicAppPushRoute: typeof ApiPublicAppPushRoute
+  ApiPublicAppPushDispatchRoute: typeof ApiPublicAppPushDispatchRoute
   ApiPublicHealthRoute: typeof ApiPublicHealthRoute
   ApiPublicHealthCollectRoute: typeof ApiPublicHealthCollectRoute
   ApiPublicHealthHistoryRoute: typeof ApiPublicHealthHistoryRoute
@@ -556,6 +583,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAlertsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/app-push': {
+      id: '/api/public/app-push'
+      path: '/api/public/app-push'
+      fullPath: '/api/public/app-push'
+      preLoaderRoute: typeof ApiPublicAppPushRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/app-push-dispatch': {
+      id: '/api/public/app-push-dispatch'
+      path: '/api/public/app-push-dispatch'
+      fullPath: '/api/public/app-push-dispatch'
+      preLoaderRoute: typeof ApiPublicAppPushDispatchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/health': {
       id: '/api/public/health'
       path: '/api/public/health'
@@ -646,6 +687,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicActioRoute: ApiPublicActioRoute,
   ApiPublicAdsRoute: ApiPublicAdsRoute,
   ApiPublicAlertsRoute: ApiPublicAlertsRoute,
+  ApiPublicAppPushRoute: ApiPublicAppPushRoute,
+  ApiPublicAppPushDispatchRoute: ApiPublicAppPushDispatchRoute,
   ApiPublicHealthRoute: ApiPublicHealthRoute,
   ApiPublicHealthCollectRoute: ApiPublicHealthCollectRoute,
   ApiPublicHealthHistoryRoute: ApiPublicHealthHistoryRoute,

@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { useMutation } from "@tanstack/react-query";
+import { sendQueuedAppPush } from "@/lib/app-push.functions";
 import { supabase } from "@/integrations/supabase/client";
 import { CAUSES, EFFECTS } from "@/lib/gtfs-pb";
 import lagunaGtfs from "@/lib/laguna-gtfs.json";
@@ -305,6 +308,15 @@ type RouteOpt = { route_id: string; route_short_name: string };
 const RIOBUS_GTFS = "/riobus-4d55e050cef1";
 
 function AlertsPanel({ feed }: { feed: "arroyo" | "riobus" | "laguna" }) {
+  const sendPush = useServerFn(sendQueuedAppPush);
+  const pushDelivery = useMutation({ mutationFn: () => sendPush() });
+  async function notifyApp() {
+    if (feed !== "arroyo") return;
+    try {
+      const result = await pushDelivery.mutateAsync();
+      if (result.failed) setMsg("Aviso guardado. Algunos envíos están pendientes o han sido rechazados por Firebase.");
+    } catch { setMsg("Aviso guardado. El envío móvil queda pendiente de recuperación automática."); }
+  }
   const gtfsBase = feed === "riobus" ? RIOBUS_GTFS : "/gtfs";
   const [functionsOrigin, setFunctionsOrigin] = useState<string>(import.meta.env.VITE_SUPABASE_URL);
   const feedPath = feed === "laguna"
@@ -398,11 +410,14 @@ function AlertsPanel({ feed }: { feed: "arroyo" | "riobus" | "laguna" }) {
     setEndAt("");
     setMsg("Aviso publicado.");
     load();
+    await notifyApp();
   }
 
   async function toggle(a: AlertRow) {
-    await supabase.from("alerts").update({ activo: !a.activo }).eq("id", a.id);
+    const { error } = await supabase.from("alerts").update({ activo: !a.activo }).eq("id", a.id);
+    if (error) { setMsg("No se pudo modificar el aviso."); return; }
     load();
+    if (!a.activo) await notifyApp();
   }
 
   async function remove(a: AlertRow) {

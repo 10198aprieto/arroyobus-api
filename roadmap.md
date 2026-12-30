@@ -22,3 +22,9 @@
 # Laguna de Duero alerts
 - [x] Add hidden admin management using the supplied Laguna GTFS lines and stops.
 - [x] Extend the existing backend alerts link with an isolated Laguna feed; verified admin publication/readback/deletion, public JSON and protobuf 200, and eleven regression tests. Restored missing role-check execution permission and retired insecure public admin reset endpoint.
+# App notifications by line
+- [ ] Add strict app-push input validation and private subscription storage with App Check verification.
+- [ ] Queue eligible Arroyo alerts, deliver through Firebase and prevent duplicate alert/token sends; delete unregistered tokens.
+- [ ] Verify endpoint and automated rule tests.
+- [ ] Activate on-device App Check and send FCM tokens on iOS: identifiers supplied and configured; waiting for mobile client update.
+- [x] Resolve iOS token handling: user chose FCM directly; APNs requests explicitly reject rather than silently succeeding.

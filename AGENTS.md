@@ -7,3 +7,5 @@
 - Health observations are append-only public operational data written only by authenticated managed callbacks; exports derive daily summaries and incidents from real samples and never infer continuity across monitoring gaps.
 - Route all GTFS-RT and ActioSAE function calls through `src/lib/functions-fallback.ts` so primary-to-backup failover is uniform and primary auth headers are never forwarded to the backup project.
 - Static GTFS stop_ids are per line while the operator API uses one id per physical stop; realtime functions translate through their inline operator-stop table and always emit the stop_id of the matched trip's stop_times, so that table is regenerated whenever stop ids change.
+
+- Mobile push uses verified Firebase App Check, private subscription tables, and a unique alert/token delivery queue; ambiguous sends are not replayed to avoid duplicate notifications.

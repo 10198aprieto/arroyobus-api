@@ -88,6 +88,79 @@ export type Database = {
         }
         Relationships: []
       }
+      app_push_deliveries: {
+        Row: {
+          alert_id: string
+          attempts: number
+          available_at: string
+          id: string
+          locked_until: string | null
+          provider_status: number | null
+          sent_at: string | null
+          state: string
+          token_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          alert_id: string
+          attempts?: number
+          available_at?: string
+          id?: string
+          locked_until?: string | null
+          provider_status?: number | null
+          sent_at?: string | null
+          state?: string
+          token_hash: string
+        }
+        Update: {
+          alert_id?: string
+          attempts?: number
+          available_at?: string
+          id?: string
+          locked_until?: string | null
+          provider_status?: number | null
+          sent_at?: string | null
+          state?: string
+          token_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_push_deliveries_alert_id_fkey"
+            columns: ["alert_id"]
+            isOneToOne: false
+            referencedRelation: "alerts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_push_subscriptions: {
+        Row: {
+          app_id: string
+          lines: string[]
+          platform: string
+          token: string
+          token_hash: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          app_id: string
+          lines?: string[]
+          platform: string
+          token: string
+          token_hash: string
+          updated_at?: string
+        }
+        Update: {
+          app_id?: string
+          lines?: string[]
+          platform?: string
+          token?: string
+          token_hash?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       health_observations: {
         Row: {
           checks: NonNullable<Json>
@@ -149,6 +222,18 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      claim_app_push_batch: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          alert_id: string
+          attempts: number
+          delivery_id: string
+          description: string
+          header: string
+          token: string
+          token_hash: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
