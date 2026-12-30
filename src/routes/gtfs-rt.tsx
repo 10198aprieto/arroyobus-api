@@ -29,7 +29,7 @@ function GtfsRtPage() {
   const feeds = [
     {
       title: "VehiclePositions",
-      desc: "Posiciones GPS de los autobuses, reconstruidas desde las llegadas.",
+      desc: "Posiciones GPS de los autobuses, obtenidas por línea y dirección desde ActioSAE.",
       pb: `${base}/gtfs-rt`,
       json: `${base}/gtfs-rt?format=json`,
       autoPb: `${staticBase}/api/public/gtfs-rt/gtfs-rt`,

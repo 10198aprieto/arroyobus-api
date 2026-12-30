@@ -73,7 +73,7 @@ function ActioSaePage() {
   const realtime = [
     {
       title: "VehiclePositions",
-      desc: "Posiciones GPS de los autobuses reconstruidas desde /arrivals.",
+      desc: "Posiciones GPS obtenidas por línea y dirección, con /arrivals como respaldo.",
       pb: `${rtBase}/gtfs-rt`,
       json: `${rtBase}/gtfs-rt?format=json`,
     },

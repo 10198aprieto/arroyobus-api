@@ -103,6 +103,11 @@ async function checkRealtime(
   const ts = Number(body?.header?.timestamp ?? 0);
   const age = ts > 0 ? Math.max(0, Math.floor(Date.now() / 1000) - ts) : null;
   const backupPrefix = usedFallback ? `usando respaldo (${BACKUP_PROJECT_REF}); ` : "";
+  const emptyNote = fn === "gtfs-rt-trip-updates"
+    ? "feed activo pero sin entidades (ActioSAE no está enviando llegadas estimadas ahora mismo)"
+    : fn === "gtfs-rt-alerts"
+      ? "feed activo pero sin avisos publicados ahora mismo"
+      : "feed activo pero sin entidades (los vehículos no reportan GPS ahora mismo)";
 
   return {
     ...base,
@@ -112,7 +117,7 @@ async function checkRealtime(
     note:
       entities > 0
         ? (usedFallback ? `Respaldo activo (${BACKUP_PROJECT_REF})` : undefined)
-        : `${backupPrefix}feed activo pero sin entidades (los vehículos no reportan GPS ahora mismo)`,
+        : `${backupPrefix}${emptyNote}`,
   };
 }
 
