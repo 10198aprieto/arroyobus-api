@@ -23,6 +23,7 @@ const FANOUT_CONCURRENCY = 3;
 const VEHICLE_SAMPLE_STOP_IDS = ["1", "12", "22", "43", "60", "10", "20", "29", "50", "33"];
 const VEHICLE_ROUTE_IDS = ["Azul", "Roja", "Verde", "Buho"];
 const VEHICLE_DIRECTION_IDS = ["1", "2"];
+const NATIVE_TTL_MS = 2_000;
 
 // ---------- static GTFS reference ----------
 const STATIC_BASE = Deno.env?.get("STATIC_BASE") || "https://arroyobus-api.lovable.app/gtfs";
@@ -286,6 +287,10 @@ export function nativeVehicleSamples(positions: NativeGpsPosition[], g: StaticGt
       || Math.abs(p.latitude) > 90 || Math.abs(p.longitude) > 180
       || (p.latitude === 0 && p.longitude === 0)) continue;
     const routeId = p.routeId && g.routeIds.has(p.routeId) ? p.routeId : undefined;
+    const directionNumber = Number(p.directionId);
+    const directionId = routeId && Number.isInteger(directionNumber)
+      && [...g.trips.values()].some(t => t.routeId === routeId && t.directionId === directionNumber)
+      ? directionNumber : undefined;
     const licensePlate = LICENSE_PLATES[p.vehicleId] ?? p.vehicleName;
     const sample: VehicleSample = {
       vehicleId: p.vehicleId,
@@ -293,7 +298,7 @@ export function nativeVehicleSamples(positions: NativeGpsPosition[], g: StaticGt
       lon: p.longitude,
       ts,
       ...(routeId ? { routeId } : {}),
-      ...(p.directionId !== undefined ? { directionId: p.directionId } : {}),
+      ...(directionId !== undefined ? { directionId } : {}),
       ...(licensePlate ? { licensePlate } : {}),
     };
     const current = best.get(p.vehicleId);
@@ -494,7 +499,9 @@ async function pool<T, R>(items: T[], n: number, fn: (t: T) => Promise<R>): Prom
   return out;
 }
 
+let nativeCache: { at: number; positions: NativeGpsPosition[] } | null = null;
 async function fetchNativePositions(): Promise<NativeGpsPosition[]> {
+  if (nativeCache && Date.now() - nativeCache.at < NATIVE_TTL_MS) return nativeCache.positions;
   const queries = VEHICLE_ROUTE_IDS.flatMap(routeId =>
     VEHICLE_DIRECTION_IDS.map(directionId => ({ routeId, directionId })));
   const responses = await pool(queries, 4, async ({ routeId, directionId }) => {
@@ -509,7 +516,9 @@ async function fetchNativePositions(): Promise<NativeGpsPosition[]> {
     const positions = Array.isArray(json?.gpsPositions) ? json.gpsPositions : [];
     return positions.map(p => ({ ...p, routeId: p.routeId ?? routeId, directionId }));
   });
-  return responses.flat();
+  const positions = responses.flat();
+  nativeCache = { at: Date.now(), positions };
+  return positions;
 }
 
 let feedCache: { at: number; samples: VehicleSample[] } | null = null;
@@ -584,7 +593,7 @@ Deno.serve(async (req) => {
           entity: samples.map((s) => ({
             id: displayId(s.vehicleId, s.licensePlate),
             vehicle: {
-              trip: s.tripId ? {
+              trip: (s.tripId || s.routeId || s.directionId !== undefined) ? {
                 trip_id: s.tripId,
                 start_time: s.startTime,
                 start_date: s.startDate,
@@ -596,7 +605,7 @@ Deno.serve(async (req) => {
               current_stop_sequence: s.stopSequence,
               stop_id: s.stopId,
               timestamp: s.ts,
-              vehicle: { id: displayId(s.vehicleId, s.licensePlate), label: displayId(s.vehicleId), license_plate: LICENSE_PLATES[s.vehicleId] },
+              vehicle: { id: displayId(s.vehicleId, s.licensePlate), label: displayId(s.vehicleId, s.licensePlate), license_plate: s.licensePlate ?? LICENSE_PLATES[s.vehicleId] },
               is_approximated: s.isAproximated,
             },
           })),

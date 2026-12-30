@@ -92,7 +92,8 @@ test('native vehiclePosition works without vehicle assignments in arrivals', () 
     timestamp: '2027-01-09T17:20:20Z', routeId: 'Azul', directionId: '2',
   }], g, now);
   expect(samples).toHaveLength(1);
-  expect(samples[0]).toMatchObject({ vehicleId: '6346', routeId: 'Azul', directionId: '2', licensePlate: '4772LKL' });
+  expect(samples[0]).toMatchObject({ vehicleId: '6346', routeId: 'Azul', licensePlate: '4772LKL' });
+  expect(samples[0]?.directionId).toBeUndefined();
   expect(vp.nativeVehicleSamples([{
     vehicleId: '6346', latitude: 41.644584, longitude: -4.733115,
     timestamp: '2027-01-09T16:00:00Z', routeId: 'Azul', directionId: '2',
