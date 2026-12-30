@@ -1,9 +1,9 @@
 // GTFS-Realtime VehiclePositions feed for Arroyo de la Encomienda.
 //
-// The upstream `/bff/mobile/vehiclePosition` endpoint returns an empty list,
-// but each entry in `/bff/mobile/arrivals/{stopId}` carries the assigned
-// vehicle's lat/lon/gpsTimestamp. We fan out across every stop, dedupe by
-// vehicleId, and keep the most recent GPS sample per vehicle.
+// The app queries `/bff/mobile/vehiclePosition` with routeId and directionId.
+// We do the same for every line/direction and use arrivals as a fallback and
+// as a source of validated trip assignments. Dedupe by vehicleId and keep the
+// most recent GPS sample per vehicle.
 //
 // GET /functions/v1/gtfs-rt              -> application/x-protobuf (GTFS-RT)
 // GET /functions/v1/gtfs-rt?format=json  -> JSON debug
@@ -21,6 +21,8 @@ const FEED_TTL_MS = 500;
 const STOPS_TTL_MS = 5 * 60_000;
 const FANOUT_CONCURRENCY = 3;
 const VEHICLE_SAMPLE_STOP_IDS = ["1", "12", "22", "43", "60", "10", "20", "29", "50", "33"];
+const VEHICLE_ROUTE_IDS = ["Azul", "Roja", "Verde", "Buho"];
+const VEHICLE_DIRECTION_IDS = ["1", "2"];
 
 // ---------- static GTFS reference ----------
 const STATIC_BASE = Deno.env?.get("STATIC_BASE") || "https://arroyobus-api.lovable.app/gtfs";
@@ -174,8 +176,19 @@ interface Arrival {
   route?: { routeId?: string };
 }
 
+interface NativeGpsPosition {
+  vehicleId?: string | null;
+  vehicleName?: string;
+  latitude?: number;
+  longitude?: number;
+  timestamp?: string;
+  routeId?: string;
+  directionId?: string;
+}
+
 interface VehicleSample {
   vehicleId: string;
+  licensePlate?: string;
   lat: number;
   lon: number;
   ts: number;
@@ -260,6 +273,33 @@ export function selectRealtimeVehicle(arrivals: Arrival[], g: StaticGtfs, now: n
       || Math.abs((parseRealtimeTimestamp(x.a.arrivalTime) ?? Infinity)-now)-Math.abs((parseRealtimeTimestamp(y.a.arrivalTime) ?? Infinity)-now)
       || (parseRealtimeTimestamp(y.a.gpsTimestamp) ?? 0)-(parseRealtimeTimestamp(x.a.gpsTimestamp) ?? 0)
       || (x.a.tripId ?? '').localeCompare(y.a.tripId ?? ''))[0]?.a;
+}
+
+/** Convert the native app response into validated GTFS-RT vehicle samples. */
+export function nativeVehicleSamples(positions: NativeGpsPosition[], g: StaticGtfs, now: number): VehicleSample[] {
+  const best = new Map<string, VehicleSample>();
+  for (const p of positions) {
+    const ts = parseRealtimeTimestamp(p.timestamp);
+    if (!p.vehicleId || ts === null || now - ts > 300 || ts > now + 30
+      || typeof p.latitude !== "number" || typeof p.longitude !== "number"
+      || !Number.isFinite(p.latitude) || !Number.isFinite(p.longitude)
+      || Math.abs(p.latitude) > 90 || Math.abs(p.longitude) > 180
+      || (p.latitude === 0 && p.longitude === 0)) continue;
+    const routeId = p.routeId && g.routeIds.has(p.routeId) ? p.routeId : undefined;
+    const licensePlate = LICENSE_PLATES[p.vehicleId] ?? p.vehicleName;
+    const sample: VehicleSample = {
+      vehicleId: p.vehicleId,
+      lat: p.latitude,
+      lon: p.longitude,
+      ts,
+      ...(routeId ? { routeId } : {}),
+      ...(p.directionId !== undefined ? { directionId: p.directionId } : {}),
+      ...(licensePlate ? { licensePlate } : {}),
+    };
+    const current = best.get(p.vehicleId);
+    if (!current || ts > current.ts) best.set(p.vehicleId, sample);
+  }
+  return [...best.values()];
 }
 
 // ---------- tiny protobuf writer ----------
@@ -347,16 +387,15 @@ const LICENSE_PLATES: Record<string, string> = {
 };
 
 // "6386 · 0475NPG" — used wherever the JSON feed shows a vehicle id.
-function displayId(id: string): string {
-  const plate = LICENSE_PLATES[id];
-  return plate ? `${id} · ${plate}` : id;
+function displayId(id: string, licensePlate = LICENSE_PLATES[id]): string {
+  return licensePlate ? `${id} · ${licensePlate}` : id;
 }
 
-function encodeVehicleDescriptor(id: string): Uint8Array {
+function encodeVehicleDescriptor(id: string, licensePlate?: string): Uint8Array {
   const w = new PbWriter();
   w.tagString(1, id); // id
-  w.tagString(2, displayId(id)); // label
-  const plate = LICENSE_PLATES[id];
+  const plate = licensePlate ?? LICENSE_PLATES[id];
+  w.tagString(2, displayId(id, plate)); // label
   if (plate) w.tagString(3, plate); // license_plate
   return w.bytes();
 }
@@ -376,7 +415,7 @@ function encodeVehiclePosition(s: VehicleSample): Uint8Array {
   w.tagMessage(2, encodePosition(s));
   encodeStopRef(s, w);
   w.tagVarint(5, s.ts); // timestamp
-  w.tagMessage(8, encodeVehicleDescriptor(s.vehicleId));
+  w.tagMessage(8, encodeVehicleDescriptor(s.vehicleId, s.licensePlate));
   return w.bytes();
 }
 
@@ -455,36 +494,65 @@ async function pool<T, R>(items: T[], n: number, fn: (t: T) => Promise<R>): Prom
   return out;
 }
 
+async function fetchNativePositions(): Promise<NativeGpsPosition[]> {
+  const queries = VEHICLE_ROUTE_IDS.flatMap(routeId =>
+    VEHICLE_DIRECTION_IDS.map(directionId => ({ routeId, directionId })));
+  const responses = await pool(queries, 4, async ({ routeId, directionId }) => {
+    const u = new URL(`${BASE}/bff/mobile/vehiclePosition`);
+    u.searchParams.set("feedId", FEED_ID);
+    u.searchParams.set("key", API_KEY);
+    u.searchParams.set("routeId", routeId);
+    u.searchParams.set("directionId", directionId);
+    const r = await fetch(u, { headers: upHeaders, signal: AbortSignal.timeout(8000) });
+    if (!r.ok) return [] as NativeGpsPosition[];
+    const json = await r.json().catch(() => null) as { gpsPositions?: NativeGpsPosition[] } | null;
+    const positions = Array.isArray(json?.gpsPositions) ? json.gpsPositions : [];
+    return positions.map(p => ({ ...p, routeId: p.routeId ?? routeId, directionId }));
+  });
+  return responses.flat();
+}
+
 let feedCache: { at: number; samples: VehicleSample[] } | null = null;
 async function buildSamples(): Promise<VehicleSample[]> {
   if (feedCache && Date.now() - feedCache.at < FEED_TTL_MS) return feedCache.samples;
   const stopIds = await fetchStopIds();
-  const [all, gtfs] = await Promise.all([
+  const [all, gtfs, native] = await Promise.all([
     pool(stopIds, FANOUT_CONCURRENCY, fetchArrivals),
     getStaticGtfs(),
+    fetchNativePositions(),
   ]);
   if (!gtfs) throw new Error("Static GTFS unavailable; refusing unvalidated trip assignments");
   const now = Math.floor(Date.now()/1000);
+  const best = new Map<string, VehicleSample>();
+  for (const sample of nativeVehicleSamples(native, gtfs, now)) best.set(sample.vehicleId, sample);
+
+  // Older arrivals responses can still provide a validated trip assignment.
   const grouped = new Map<string, Arrival[]>();
   for (const a of all.flat()) {
     if (!a.vehicleId || !freshRealtimeGps(a,now) || typeof a.lat !== "number" || typeof a.lon !== "number"
       || !Number.isFinite(a.lat) || !Number.isFinite(a.lon) || Math.abs(a.lat)>90 || Math.abs(a.lon)>180 || (a.lat===0 && a.lon===0)) continue;
     const list = grouped.get(a.vehicleId) ?? []; list.push(a); grouped.set(a.vehicleId,list);
   }
-  const best = new Map<string, VehicleSample>();
   for (const [id,arrivals] of grouped) {
     const gps = [...arrivals].sort((a,b) => (parseTimestamp(b.gpsTimestamp) ?? 0)-(parseTimestamp(a.gpsTimestamp) ?? 0))[0];
     const ts = parseTimestamp(gps.gpsTimestamp);
     if (ts === null || gps.lat === undefined || gps.lon === undefined) continue;
     const assigned = selectRealtimeVehicle(arrivals,gtfs,now);
     const match = assigned ? resolveRealtimeArrival(gtfs,assigned,now) : null;
-    best.set(id, {
+    const sample: VehicleSample = {
       vehicleId: id, lat: gps.lat, lon: gps.lon, ts,
       tripId: match?.trip.tripId, routeId: match?.trip.routeId, directionId: match?.trip.directionId,
       startTime: match?.trip.startTime, startDate: match?.date,
-      // An arrival's destination stop is not the vehicle's current stop.
+      licensePlate: LICENSE_PLATES[id],
       isAproximated: gps.isAproximated,
-    });
+    };
+    const current = best.get(id);
+    if (current && sample.tripId && !current.tripId) {
+      best.set(id, { ...current, tripId: sample.tripId, routeId: sample.routeId ?? current.routeId,
+        directionId: sample.directionId ?? current.directionId, startTime: sample.startTime, startDate: sample.startDate });
+    } else if (!current || sample.ts > current.ts) {
+      best.set(id, sample);
+    }
   }
   const samples = [...best.values()];
   feedCache = { at: Date.now(), samples };
@@ -514,7 +582,7 @@ Deno.serve(async (req) => {
             timestamp: feedTs,
           },
           entity: samples.map((s) => ({
-            id: displayId(s.vehicleId),
+            id: displayId(s.vehicleId, s.licensePlate),
             vehicle: {
               trip: s.tripId ? {
                 trip_id: s.tripId,
@@ -528,7 +596,7 @@ Deno.serve(async (req) => {
               current_stop_sequence: s.stopSequence,
               stop_id: s.stopId,
               timestamp: s.ts,
-              vehicle: { id: displayId(s.vehicleId), label: displayId(s.vehicleId), license_plate: LICENSE_PLATES[s.vehicleId] },
+              vehicle: { id: displayId(s.vehicleId, s.licensePlate), label: displayId(s.vehicleId), license_plate: LICENSE_PLATES[s.vehicleId] },
               is_approximated: s.isAproximated,
             },
           })),

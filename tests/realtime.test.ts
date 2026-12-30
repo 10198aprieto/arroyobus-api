@@ -85,3 +85,16 @@ test('an alert on an operator stop reaches every line stop_id at that physical s
   expect(alerts.selectorsFor({ alertId: 't', stops: ['12', 'A8', '999'] }, reference))
     .toEqual(['A12','B29','R28','VI6','VV11','A8'].map(stopId => ({ stopId })));
 });
+
+test('native vehiclePosition works without vehicle assignments in arrivals', () => {
+  const samples = vp.nativeVehicleSamples([{
+    vehicleId: '6346', vehicleName: '4772LKL', latitude: 41.644584, longitude: -4.733115,
+    timestamp: '2027-01-09T17:20:20Z', routeId: 'Azul', directionId: '2',
+  }], g, now);
+  expect(samples).toHaveLength(1);
+  expect(samples[0]).toMatchObject({ vehicleId: '6346', routeId: 'Azul', directionId: '2', licensePlate: '4772LKL' });
+  expect(vp.nativeVehicleSamples([{
+    vehicleId: '6346', latitude: 41.644584, longitude: -4.733115,
+    timestamp: '2027-01-09T16:00:00Z', routeId: 'Azul', directionId: '2',
+  }], g, now)).toEqual([]);
+});

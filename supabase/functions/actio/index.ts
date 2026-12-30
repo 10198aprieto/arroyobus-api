@@ -36,6 +36,8 @@ const ALLOWED_POST = new Set([
 
 const VEHICLE_SAMPLE_STOP_IDS = ["1", "12", "22", "43", "60", "10", "20", "29", "50", "33"];
 const VEHICLE_CACHE_MS = 2_000;
+const VEHICLE_ROUTE_IDS = ["Azul", "Roja", "Verde", "Buho"];
+const VEHICLE_DIRECTION_IDS = ["1", "2"];
 
 interface ArrivalWithVehicle {
   vehicleId?: string | null;
@@ -64,6 +66,16 @@ const LICENSE_PLATES: Record<string, string> = {
   "6341": "2384LFB",
 };
 
+interface NativeGpsPosition {
+  vehicleId?: string | null;
+  vehicleName?: string;
+  latitude?: number;
+  longitude?: number;
+  timestamp?: string;
+  routeId?: string;
+  directionId?: string;
+}
+
 interface VehiclePosition {
   vehicleId: string;
   licensePlate: string | null;
@@ -82,7 +94,7 @@ interface VehiclePosition {
   stopName?: string;
   stopSequence?: string | number;
   directionId?: string | number;
-  source: "reconstructed-arrivals";
+  source: "reconstructed-arrivals" | "native-vehiclePosition";
 }
 
 let vehicleCache: { at: number; positions: VehiclePosition[] } | null = null;
@@ -138,14 +150,75 @@ async function pooled<T, R>(items: T[], concurrency: number, fn: (item: T) => Pr
   return out;
 }
 
+async function fetchNativeVehiclePositions(): Promise<NativeGpsPosition[]> {
+  const queries = VEHICLE_ROUTE_IDS.flatMap(routeId =>
+    VEHICLE_DIRECTION_IDS.map(directionId => ({ routeId, directionId })));
+  const responses = await pooled(queries, 4, async ({ routeId, directionId }) => {
+    const upstream = new URL(`${BASE}/bff/mobile/vehiclePosition`);
+    upstream.searchParams.set("feedId", FEED_ID);
+    upstream.searchParams.set("key", API_KEY);
+    upstream.searchParams.set("routeId", routeId);
+    upstream.searchParams.set("directionId", directionId);
+    const r = await fetch(upstream, {
+      headers: {
+        "X-Android-Package": ANDROID_PACKAGE,
+        "X-Android-Cert": ANDROID_CERT_SHA1,
+        "Accept": "application/json",
+      },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!r.ok) return [] as NativeGpsPosition[];
+    const json = await r.json().catch(() => null) as { gpsPositions?: NativeGpsPosition[] } | null;
+    const positions = Array.isArray(json?.gpsPositions) ? json.gpsPositions : [];
+    return positions.map(p => ({ ...p, routeId: p.routeId ?? routeId, directionId }));
+  });
+  return responses.flat();
+}
+
 async function buildVehiclePositions(): Promise<VehiclePosition[]> {
   if (vehicleCache && Date.now() - vehicleCache.at < VEHICLE_CACHE_MS) return vehicleCache.positions;
-  const arrivalsByStop = await pooled(VEHICLE_SAMPLE_STOP_IDS, 3, fetchArrivalsForVehicles);
+  const [arrivalsByStop, nativePositions] = await Promise.all([
+    pooled(VEHICLE_SAMPLE_STOP_IDS, 3, fetchArrivalsForVehicles),
+    fetchNativeVehiclePositions(),
+  ]);
   const best = new Map<string, VehiclePosition>();
   const ranked = arrivalsByStop.flat().filter(a => a.isEstimated === true && a.isAproximated !== true)
     .sort((a,b) => Math.abs((parseTimestampSeconds(a.arrivalTime) ?? Infinity)-Date.now()/1000)-Math.abs((parseTimestampSeconds(b.arrivalTime) ?? Infinity)-Date.now()/1000));
   const active = new Map<string, ArrivalWithVehicle>();
   for (const a of ranked) if (a.vehicleId && !active.has(a.vehicleId)) active.set(a.vehicleId,a);
+
+  for (const position of nativePositions) {
+    const timestampSeconds = parseTimestampSeconds(position.timestamp);
+    if (!position.vehicleId || timestampSeconds === undefined || Date.now()/1000-timestampSeconds>300 || timestampSeconds>Date.now()/1000+30
+      || typeof position.latitude !== "number" || typeof position.longitude !== "number"
+      || !Number.isFinite(position.latitude) || !Number.isFinite(position.longitude)
+      || Math.abs(position.latitude)>90 || Math.abs(position.longitude)>180 || (position.latitude===0 && position.longitude===0)) continue;
+    const assignment = active.get(position.vehicleId);
+    const current = best.get(position.vehicleId);
+    if (current?.timestampSeconds && current.timestampSeconds >= timestampSeconds) continue;
+    best.set(position.vehicleId, {
+      vehicleId: position.vehicleId,
+      licensePlate: LICENSE_PLATES[position.vehicleId] ?? position.vehicleName ?? null,
+      lat: position.latitude,
+      lon: position.longitude,
+      latitude: position.latitude,
+      longitude: position.longitude,
+      gpsTimestamp: position.timestamp,
+      timestamp: position.timestamp,
+      timestampSeconds,
+      tripId: assignment?.tripId,
+      routeId: position.routeId ?? assignment?.route?.routeId,
+      routeShortName: assignment?.route?.routeShortName,
+      routeColor: assignment?.route?.color,
+      stopId: assignment?.stopId,
+      stopName: assignment?.stopName,
+      stopSequence: assignment?.stopSequence,
+      directionId: position.directionId ?? assignment?.directionId,
+      source: "native-vehiclePosition",
+    });
+  }
+
+  // Fallback for older upstream versions that only expose GPS in arrivals.
   for (const arrivals of arrivalsByStop) {
     for (const arrival of arrivals) {
       if (!arrival.vehicleId || typeof arrival.lat !== "number" || typeof arrival.lon !== "number") continue;
@@ -229,7 +302,9 @@ Deno.serve(async (req) => {
         return new Response(JSON.stringify({
           gpsPositions: positions,
           message: positions.length
-            ? "vehiclePosition reconstruido desde arrivals porque el endpoint nativo viene vacío"
+            ? positions.some(p => p.source === "native-vehiclePosition")
+              ? "vehiclePosition obtenido por línea y dirección como la app"
+              : "vehiclePosition reconstruido desde arrivals porque el endpoint nativo viene vacío"
             : parsed?.message ?? "Sin vehículos activos detectados",
           native: parsed ?? body,
         }), {
