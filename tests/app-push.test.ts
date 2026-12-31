@@ -1,5 +1,5 @@
 import { expect, test, afterEach } from 'bun:test';
-import { appPushSchema, matchesAlert, pushMessage, subscriptionResponse, firebaseErrorCode, AppPushError, type SubscriptionStore } from '../src/lib/app-push';
+import { appPushSchema, matchesAlert, pushMessage, subscriptionResponse, firebaseErrorCode, deliverAppPush, AppPushError, type SubscriptionStore } from '../src/lib/app-push';
 import { verifyAppCheck, FIREBASE_ALLOWED_APP_IDS, FIREBASE_PROJECT_NUMBER, tokenHash } from '../src/lib/app-push.server';
 const valid = { token: 'x'.repeat(30), tokenType: 'fcm', platform: 'android', enabled: true, lines: ['Azul'] };
 const request = (value: unknown, headers = {}) => new Request('https://example.org/api/public/app-push', { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(value) });
@@ -82,4 +82,32 @@ test('App Check validates real RSA signature, project, expiry and allowed app', 
 test('same device token always has a stable hash, different tokens do not collide', async () => {
   expect(await tokenHash(valid.token)).toBe(await tokenHash(valid.token));
   expect(await tokenHash(valid.token)).not.toBe(await tokenHash(valid.token + 'y'));
+});
+
+test('delete only Firebase-unregistered tokens; other invalid arguments retain subscription', async () => {
+  let removed = 0;
+  const remove = async () => { removed++; };
+  const rejected = (errorCode: string) => async () => Response.json({ error: { details: [{ errorCode }] } }, { status: 400 });
+  expect((await deliverAppPush(1, rejected('UNREGISTERED'), remove)).state).toBe('failed');
+  expect(removed).toBe(1);
+  await deliverAppPush(1, rejected('INVALID_ARGUMENT'), remove);
+  expect(removed).toBe(1);
+});
+test('never automatically resend accepted or ambiguous deliveries, retry explicit 429/5xx at most 3 attempts', async () => {
+  expect((await deliverAppPush(1, async () => Response.json({ name: 'sent' }), async () => {})).state).toBe('sent');
+  expect((await deliverAppPush(1, async () => { throw Error('network'); }, async () => {})).state).toBe('unknown');
+  for (const status of [429, 503]) {
+    expect((await deliverAppPush(1, async () => new Response('', { status }), async () => {})).state).toBe('pending');
+    expect((await deliverAppPush(3, async () => new Response('', { status }), async () => {})).state).toBe('failed');
+  }
+  expect((await deliverAppPush(1, async () => new Response('', { status: 403 }), async () => {})).state).toBe('failed');
+});
+
+test('route OPTIONS permits cross-origin POST and App Check header without exposing data', async () => {
+  const { Route } = await import('../src/routes/api.public.app-push');
+  const response = (Route.options as any).server.handlers.OPTIONS();
+  expect(response.status).toBe(204);
+  expect(response.headers.get('Access-Control-Allow-Origin')).toBe('*');
+  expect(response.headers.get('Access-Control-Allow-Methods')).toContain('POST');
+  expect(response.headers.get('Access-Control-Allow-Headers')).toContain('X-Firebase-AppCheck');
 });

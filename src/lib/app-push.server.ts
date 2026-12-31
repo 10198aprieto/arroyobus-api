@@ -1,4 +1,4 @@
-import { AppPushError, firebaseErrorCode, pushMessage, type SubscriptionStore } from './app-push';
+import { AppPushError, deliverAppPush, pushMessage, type SubscriptionStore } from './app-push';
 
 export const FIREBASE_PROJECT_NUMBER = '563241747630';
 // Populate only with Firebase App IDs supplied by the owner; never allow arbitrary project apps.
@@ -48,34 +48,25 @@ export async function dispatchAppPush() {
   const lovableKey = process.env['LOVABLE_API_KEY']; const firebaseKey = process.env['FIREBASE_MESSAGING_API_KEY'];
   if (!lovableKey || !firebaseKey) throw new AppPushError('Firebase no disponible', 503);
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
-  let sent = 0; let failed = 0;
+  let sent = 0; let failed = 0; let processed = 0;
   // Bounded, sequential pages avoid retaining an entire subscriber list or exceeding outbound limits.
   for (let page = 0; page < 5; page++) {
     const batch = await supabaseAdmin.rpc('claim_app_push_batch');
     if (batch.error) throw new AppPushError('No se pudo leer la cola de avisos', 503);
     const rows = batch.data ?? []; if (!rows.length) break;
     for (const row of rows) {
-      let status: number | null = null;
-      let state: 'sent' | 'pending' | 'failed' | 'unknown' = 'unknown';
-      try {
-        const response = await fetch('https://connector-gateway.lovable.dev/firebase_messaging/v1/projects/_/messages:send', { method: 'POST', headers: { Authorization: `Bearer ${lovableKey}`, 'X-Connection-Api-Key': firebaseKey, 'Content-Type': 'application/json' }, body: JSON.stringify(pushMessage(row.token, row)), signal: AbortSignal.timeout(15000) });
-        status = response.status;
-        if (response.ok) { state = 'sent'; sent++; }
-        else {
-          let errorBody: unknown; try { errorBody = await response.json(); } catch { errorBody = {}; }
-          const code = firebaseErrorCode(errorBody);
-          // Do not log provider responses that may contain private device tokens.
-          console.error('Firebase push rejected', { status, code: code ?? 'provider-error' });
-          if (code === 'UNREGISTERED') {
-            const removed = await supabaseAdmin.from('app_push_subscriptions').delete().eq('token_hash', row.token_hash).eq('token', row.token);
-            if (removed.error) throw new Error('Token cleanup failed');
-          }
-          state = (status === 429 || status >= 500) && row.attempts < 3 ? 'pending' : 'failed'; failed++;
-        }
-      } catch { failed++; /* Ambiguous network outcomes are never resent automatically. */ }
+      const outcome = await deliverAppPush(row.attempts,
+        () => fetch('https://connector-gateway.lovable.dev/firebase_messaging/v1/projects/_/messages:send', { method: 'POST', headers: { Authorization: `Bearer ${lovableKey}`, 'X-Connection-Api-Key': firebaseKey, 'Content-Type': 'application/json' }, body: JSON.stringify(pushMessage(row.token, row)), signal: AbortSignal.timeout(15000) }),
+        async () => {
+          const removed = await supabaseAdmin.from('app_push_subscriptions').delete().eq('token_hash', row.token_hash).eq('token', row.token);
+          if (removed.error) throw new Error('Token cleanup failed');
+        });
+      const { state, status } = outcome; processed++;
+      if (state === 'sent') sent++;
+      else { failed++; console.error('Firebase push result', { status, state }); }
       const recorded = await supabaseAdmin.from('app_push_deliveries').update({ state, provider_status: status, locked_until: null, available_at: new Date(Date.now() + 300000).toISOString(), ...(state === 'sent' ? { sent_at: new Date().toISOString() } : {}) }).eq('id', row.delivery_id).eq('state', 'claimed');
       if (recorded.error) throw new AppPushError('No se pudo registrar el envío', 503);
     }
   }
-  return { sent, failed };
+  return { sent, failed, processed };
 }

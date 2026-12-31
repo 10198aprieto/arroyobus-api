@@ -310,12 +310,14 @@ const RIOBUS_GTFS = "/riobus-4d55e050cef1";
 function AlertsPanel({ feed }: { feed: "arroyo" | "riobus" | "laguna" }) {
   const sendPush = useServerFn(sendQueuedAppPush);
   const pushDelivery = useMutation({ mutationFn: () => sendPush() });
-  async function notifyApp() {
+  async function notifyApp(manual = false) {
     if (feed !== "arroyo") return;
     try {
       const result = await pushDelivery.mutateAsync();
+      if (manual) setMsg(`Notificaciones enviadas: ${result.sent}. Pendientes o rechazadas: ${result.failed}.`);
+      if (result.processed === 100) setMsg("Se procesó un lote de avisos. Pulsa reintentar para continuar con los pendientes.");
       if (result.failed) setMsg("Aviso guardado. Algunos envíos están pendientes o han sido rechazados por Firebase.");
-    } catch { setMsg("Aviso guardado. El envío móvil queda pendiente de recuperación automática."); }
+    } catch { setMsg("Aviso guardado. Pulsa reintentar notificaciones pendientes para volver a procesar la cola."); }
   }
   const gtfsBase = feed === "riobus" ? RIOBUS_GTFS : "/gtfs";
   const [functionsOrigin, setFunctionsOrigin] = useState<string>(import.meta.env.VITE_SUPABASE_URL);
@@ -431,6 +433,12 @@ function AlertsPanel({ feed }: { feed: "arroyo" | "riobus" | "laguna" }) {
 
   return (
     <div className="space-y-6">
+      {feed === "arroyo" && <div className="rounded-lg border border-border bg-card p-4 space-y-2">
+        <p className="text-sm text-muted-foreground">Los avisos se envían a la app según las líneas elegidas. No se repite un aviso ya enviado al mismo móvil.</p>
+        <Button type="button" variant="outline" disabled={pushDelivery.isPending} onClick={() => void notifyApp(true)}>
+          {pushDelivery.isPending ? "Procesando notificaciones…" : "Reintentar notificaciones pendientes"}
+        </Button>
+      </div>}
       <form onSubmit={publish} className="space-y-4 rounded-lg border border-border bg-card p-4">
         <div>
           <label className="mb-1 block text-sm font-semibold">Encabezamiento *</label>

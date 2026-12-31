@@ -1,0 +1,2 @@
+REVOKE ALL ON TABLE public.app_push_subscriptions, public.app_push_deliveries FROM PUBLIC, anon, authenticated;
+GRANT ALL ON TABLE public.app_push_subscriptions, public.app_push_deliveries TO service_role;

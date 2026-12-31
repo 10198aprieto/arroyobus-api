@@ -29,6 +29,13 @@
       "when": 1798664624499,
       "tag": "0003_app_push_subscriptions",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798715659111,
+      "tag": "0004_restrict_app_push_privileges",
+      "breakpoints": true
     }
   ]
 }

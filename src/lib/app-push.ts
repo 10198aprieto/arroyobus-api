@@ -59,3 +59,15 @@ export async function subscriptionResponse(request: Request, verify: (request: R
   } catch { return reply({ error: 'No se pudieron guardar las preferencias' }, 503); }
 }
 export class AppPushError extends Error { constructor(message: string, public status: number) { super(message); } }
+
+export async function deliverAppPush(attempts: number, send: () => Promise<Response>, removeUnregistered: () => Promise<void>) {
+  let status: number | null = null;
+  try {
+    const response = await send(); status = response.status;
+    if (response.ok) return { state: 'sent' as const, status };
+    let body: unknown; try { body = await response.json(); } catch { body = {}; }
+    const code = firebaseErrorCode(body);
+    if (code === 'UNREGISTERED') await removeUnregistered();
+    return { state: ((status === 429 || status >= 500) && attempts < 3 ? 'pending' : 'failed') as 'pending' | 'failed', status, code };
+  } catch { return { state: 'unknown' as const, status }; }
+}
