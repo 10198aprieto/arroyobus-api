@@ -313,10 +313,14 @@ function AlertsPanel({ feed }: { feed: "arroyo" | "riobus" | "laguna" }) {
   async function notifyApp(manual = false) {
     if (feed !== "arroyo") return;
     try {
-      const result = await pushDelivery.mutateAsync();
-      if (manual) setMsg(`Notificaciones enviadas: ${result.sent}. Pendientes o rechazadas: ${result.failed}.`);
-      if (result.processed === 100) setMsg("Se procesó un lote de avisos. Pulsa reintentar para continuar con los pendientes.");
-      if (result.failed) setMsg("Aviso guardado. Algunos envíos están pendientes o han sido rechazados por Firebase.");
+      let sent = 0; let failed = 0;
+      for (;;) {
+        const result = await pushDelivery.mutateAsync();
+        sent += result.sent; failed += result.failed;
+        if (result.processed < 100) break;
+      }
+      if (manual) setMsg(`Notificaciones enviadas: ${sent}. Pendientes o rechazadas: ${failed}.`);
+      if (failed) setMsg("Aviso guardado. Algunos envíos están pendientes o han sido rechazados por Firebase.");
     } catch { setMsg("Aviso guardado. Pulsa reintentar notificaciones pendientes para volver a procesar la cola."); }
   }
   const gtfsBase = feed === "riobus" ? RIOBUS_GTFS : "/gtfs";
